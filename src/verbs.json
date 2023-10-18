@@ -1,0 +1,62 @@
+[
+  {
+    "en": "be",
+    "ru": "быть",
+    "simplePast": "were",
+    "addInfo": "lorem ipsum"
+  },
+  {
+    "en": "have",
+    "ru": "иметь",
+    "simplePast": "had",
+    "addInfo": "lorem ipsum"
+  },
+  {
+    "en": "do",
+    "ru": "делать",
+    "simplePast": "did",
+    "addInfo": "lorem ipsum"
+  },
+  {
+    "en": "say",
+    "ru": "говорить",
+    "simplePast": "said",
+    "addInfo": "lorem ipsum"
+  },
+  {
+    "en": "go",
+    "ru": "идти",
+    "simplePast": "went",
+    "addInfo": "lorem ipsum"
+  },
+  {
+    "en": "get",
+    "ru": "получать",
+    "simplePast": "got",
+    "addInfo": "lorem ipsum"
+  },
+  {
+    "en": "make",
+    "ru": "делать",
+    "simplePast": "made",
+    "addInfo": "lorem ipsum"
+  },
+  {
+    "en": "know",
+    "ru": "знать",
+    "simplePast": "knew",
+    "addInfo": "lorem ipsum"
+  },
+  {
+    "en": "think",
+    "ru": "думать",
+    "simplePast": "thought",
+    "addInfo": "lorem ipsum"
+  },
+  {
+    "en": "take",
+    "ru": "брать",
+    "simplePast": "took",
+    "addInfo": "lorem ipsum"
+  }
+]

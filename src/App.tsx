@@ -1,26 +1,42 @@
+import { Button, ConfigProvider, Space } from 'antd';
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
 
-function App() {
+export function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <ConfigProvider
+      theme={{
+        token: {
+          // colorPrimary: '#00b96b',
+        },
+      }}
+    >
+      <div>
+        <Space
+          wrap
         >
-          Learn React
-        </a>
-      </header>
-    </div>
+          <Button
+            type="primary"
+          >
+            Primary Button
+          </Button>
+          <Button>Default Button</Button>
+          <Button
+            type="dashed"
+          >
+            Dashed Button
+          </Button>
+          <Button
+            type="text"
+          >
+            Text Button
+          </Button>
+          <Button
+            type="link"
+          >
+            Link Button
+          </Button>
+        </Space>
+      </div>
+    </ConfigProvider>
   );
 }
-
-export default App;
