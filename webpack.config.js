@@ -4,7 +4,7 @@ const webpack = require('webpack');
 
 module.exports = (env) => ({
   mode: env.mode ?? 'development',
-  entry: './src/index.tsx',
+  entry: './src/index.ts',
   devServer: {
     static: path.join(__dirname, 'public'),
     historyApiFallback: true,
@@ -37,7 +37,7 @@ module.exports = (env) => ({
   module: {
     rules: [
       {
-        test: /\.s[ac]ss$/i,
+        test: /\.s?[ac]ss$/i,
         use: ['style-loader', 'css-loader', 'sass-loader'],
       },
       {
