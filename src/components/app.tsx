@@ -28,6 +28,7 @@ import { VERBS_SHUFFLED } from '../verbs_shuffled';
 import { QuizResults } from './quiz-results';
 import { QuizSetup } from './quiz-setup';
 import { VerbDetails } from './verb-details';
+import { VerbHistoryModal } from './verb-history-modal';
 
 const Shell = styled(Layout)`
   position: relative;
@@ -161,7 +162,7 @@ const wordInputs = {
 };
 
 export function App() {
-  const [modal, setModal] = useState<'verb' | 'matrix' | null>(null);
+  const [modal, setModal] = useState<'verb' | 'matrix' | 'history' | null>(null);
   const {
     quiz, stats, mistakes, values, correctness, firstSubmitted, firstDone, secondSubmitted,
     start, retry, showSetup, back, changeField, submitFirst, submitSecond,
@@ -217,6 +218,12 @@ export function App() {
           onClick={() => { setModal('matrix'); }}
         >
           ? Tenses Matrix
+        </Button>
+        <Button
+          shape="round"
+          onClick={() => { setModal('history'); }}
+        >
+          Статистика глаголов
         </Button>
       </Toolbar>
       {quiz.phase === 'setup' && (
@@ -376,6 +383,10 @@ export function App() {
           style={{ display: 'block', maxWidth: '100%', maxHeight: '70vh', maxBlockSize: '70dvh', margin: '0 auto' }}
         />
       </Modal>
+      <VerbHistoryModal
+        open={modal === 'history'}
+        onClose={closeModal}
+      />
     </Shell>
   );
 }
