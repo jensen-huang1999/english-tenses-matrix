@@ -1,5 +1,7 @@
 # English Tenses Matrix
 
+[Открыть тренажёр на GitHub Pages](https://jensen-huang1999.github.io/english-tenses-matrix/)
+
 Браузерный тренажёр для практики английских глаголов в Present Simple, Past Simple и Future Simple. В словаре 200 глаголов — 100 правильных и 100 неправильных. Для каждого можно потренировать перевод, форму Past Simple и построение вопросов, утверждений и отрицаний.
 
 ## Как проходит тренировка
