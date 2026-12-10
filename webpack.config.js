@@ -37,12 +37,42 @@ module.exports = (env) => ({
   module: {
     rules: [
       {
+        test: /\.(tsx|ts)$/,
+        exclude: /node_modules/,
+        use: {
+          loader: "babel-loader",
+          options: {
+            presets: [
+              '@babel/preset-env',
+              '@babel/preset-typescript',
+              '@babel/preset-react',
+            ],
+            plugins: [
+              [
+                "effector/babel-plugin", {
+                "reactSsr": false,
+                "addLoc": true,
+                "debug": true
+              }
+              ],
+              "@fnpen/effector-devtools/babel-plugin"
+            ]
+          }
+        }
+      },
+      {
         test: /\.s?[ac]ss$/i,
         use: ['style-loader', 'css-loader', 'sass-loader'],
       },
+      // {
+      //     test: /\.tsx?$/,
+      //     use: 'ts-loader',
+      //     include: path.resolve(__dirname, 'src'),
+      //     exclude: /node_modules/,
+      // },
       {
-        test: /\.tsx?$/,
-        use: 'ts-loader',
+        test: /\.(png|jpg|gif)$/i,
+        type: 'asset/resource',
         include: path.resolve(__dirname, 'src'),
         exclude: /node_modules/,
       },

@@ -1,20 +1,31 @@
 import * as Icons from '@ant-design/icons';
+import { CheckCircleOutlined } from '@ant-design/icons';
 import * as Antd from 'antd';
+import { Input } from 'antd';
 import { Content } from 'antd/es/layout/layout';
-import { useStoreMap } from 'effector-react';
-import React, {
-  useEffect,
-  useState,
-} from 'react';
+import { useUnit } from 'effector-react';
+import React, { use, useEffect, useState } from 'react';
 import styled, { css } from 'styled-components';
-import { DICT_COOKED_VERBS } from '../dict-cooked-verbs';
 import {
-  $form,
-  handleBlur,
-  handleChange,
-  handleFocus, submittedSecondStep, submittedFirstStep,
-} from '../form';
+  $isSubmittedFirstStep,
+  $isSubmittedSecondStep,
+  $touched,
+  $values,
+  eventHandleFieldBlurred,
+  eventHandleFieldChanged,
+  eventHandleFieldFocused,
+  eventSubmittedFirstStep,
+  eventSubmittedSecondStep,
+} from '../form-model';
 import '../quiz';
+import imageTensesMatrix from '../images/tenses-matrix.png';
+import { $currentWordCorrectness, $quiz, $done } from '../quiz';
+import { quizMapNumberToPronoun } from '../quiz-map-number-to-pronoun';
+import {
+  QuizMapTableCellNumberToTensesNaming,
+} from '../quiz-map-table-cell-number-to-tenses-naming';
+import { VERBS_SHUFFLED } from '../verbs_shuffled';
+import confetti, { Options } from 'canvas-confetti';
 
 const ScMainRow = styled.div`
     font-size: 2.5vw;
@@ -24,15 +35,15 @@ const ScMainRow = styled.div`
 const ScButton = styled(Antd.Button)`
     line-height: 1;
 `;
-const ScWordInSentenceRow = styled.div<{ $disable: boolean; }>`
+const ScWordInSentenceRow = styled.div<{ $enable: boolean; }>`
     font-size: 2.5vw;
     display: flex;
     align-items: center;
 
-    ${(props) => (props.$disable ? css`
+    ${(props) => (props.$enable ? '' : css`
         filter: grayscale(1);
         pointer-events: none;
-    ` : '')}
+    `)}
     p {
         margin: 0;
     }
@@ -45,7 +56,7 @@ const ScVerb = styled.div`
     padding: 0.5vw 2vw;
     display: block;
     position: relative;
-    margin: 0 20px 0 0;
+    margin: 0 1.1vw 0 0;
 
     button {
         position: absolute;
@@ -55,32 +66,113 @@ const ScVerb = styled.div`
         transform-origin: 50% 50%;
         margin: 0;
     }
+
+    //&:before {
+    //    content: '';
+    //    width: 100%;
+    //    height: 1px;
+    //    position: absolute;
+    //    display: block;
+    //    background: #000;
+    //    left: 50%;
+    //    top: 50%;
+    //    transform: translate(-50%, -50%);
+    //}
+    //&:after {
+    //    content: '';
+    //    height: 100%;
+    //    width: 1px;
+    //    position: absolute;
+    //    display: block;
+    //    background: #000;
+    //    left: 50%;
+    //    top: 50%;
+    //    transform: translate(-50%, -50%);
+    //}
+`;
+
+const ScModalContentContainer = styled.div`
+    & p {
+        margin: 0;
+        font-size: 18px;
+    }
+`;
+const ScTenseAndPronounce = styled.div`
+    font-size: 1.1vw;
+    width: 11vw;
+    text-align: center;
+    margin-right: 1.1vw;
 `;
 
 export function App() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const showModal = () => {
-    setIsModalOpen(true);
+  const [isVerbModalOpen, setIsVerbModalOpen] = useState(false);
+  const handleShowVerbModal = () => {
+    setIsVerbModalOpen(true);
+  };
+  const handleCloseVerbModal = () => {
+    setIsVerbModalOpen(false);
   };
 
-  const handleOk = () => {
-    setIsModalOpen(false);
+  const [isHintModalOpen, setIsHintModalOpen] = useState(false);
+  const handleShowHintModal = () => {
+    setIsHintModalOpen(true);
   };
+  const handleCloseHintModal = () => {
+    setIsHintModalOpen(false);
+  };
+
+  const values = useUnit($values);
+  const touched = useUnit($touched);
+  const quiz = useUnit($quiz);
+  const currentWordCorrectness = useUnit($currentWordCorrectness);
+  const isSubmittedFirstStep = useUnit($isSubmittedFirstStep);
+  const isSubmittedSecondStep = useUnit($isSubmittedSecondStep);
+  const isDone = useUnit($done);
+  const submitFirstStep = useUnit(eventSubmittedFirstStep);
+  const submitSecondStep = useUnit(eventSubmittedSecondStep);
+
+  const curVerb = VERBS_SHUFFLED[quiz.verbIndex];
+
+  const isFirstStepDone = isSubmittedFirstStep && currentWordCorrectness.translate && currentWordCorrectness.simplePast;
 
   useEffect(() => {
-    // confetti({
-    //   particleCount: 100,
-    //   spread: 70,
-    //   origin: { y: 0.6 },
-    // });
-  }, []);
+    if (!isDone) return;
+    const count = 200;
+    const defaults = {
+      origin: { y: 0.7 },
+    };
 
-  const value = useStoreMap({
-    store: $form,
-    keys: [],
-    fn: (values) => values,
-  });
+    function fire(particleRatio: number, opts: Options | undefined) {
+      void confetti({
+        ...defaults,
+        ...opts,
+        particleCount: Math.floor(count * particleRatio)
+      });
+    }
+
+    fire(0.25, {
+      spread: 26,
+      startVelocity: 55,
+    });
+    fire(0.2, {
+      spread: 60,
+    });
+    fire(0.35, {
+      spread: 100,
+      decay: 0.91,
+      scalar: 0.8
+    });
+    fire(0.1, {
+      spread: 120,
+      startVelocity: 25,
+      decay: 0.92,
+      scalar: 1.2
+    });
+    fire(0.1, {
+      spread: 120,
+      startVelocity: 45,
+    });
+  }, [isDone])
   return (
     <Antd.ConfigProvider
       theme={{
@@ -89,6 +181,23 @@ export function App() {
         },
       }}
     >
+      <Antd.Button
+        type={'primary'}
+        shape={'round'}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          position: 'absolute',
+          top: '1vw',
+          left: 0,
+          transform: 'translateX(calc(-100% + 100vw - 2vw))',
+        }}
+        size={'middle'}
+        onClick={handleShowHintModal}
+      >
+        ? Tenses Matrix
+      </Antd.Button>
       <Antd.Layout>
         <Content
           style={{
@@ -99,10 +208,15 @@ export function App() {
             alignItems: 'center',
           }}
         >
-          <p>{`1/${DICT_COOKED_VERBS.length}`}</p>
-          <Antd.Divider />
+          <p>{`1/${String(VERBS_SHUFFLED.length)}`}</p>
+          <Antd.Divider/>
           <ScMainRow>
-            <ScVerb>
+            <ScVerb
+              style={{
+                lineHeight: '100%',
+                paddingBottom: '0.9vw',
+              }}
+            >
               <Antd.Button
                 type={'primary'}
                 shape={'circle'}
@@ -111,11 +225,11 @@ export function App() {
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
-                icon={<Icons.InfoCircleOutlined />}
+                icon={<Icons.InfoCircleOutlined/>}
                 size={'middle'}
-                onClick={showModal}
+                onClick={handleShowVerbModal}
               />
-              {'have'}
+              {curVerb.en}
             </ScVerb>
             <Antd.Space.Compact
               style={{
@@ -123,37 +237,52 @@ export function App() {
                 height: '3vw',
               }}
             >
-              <Antd.Input
+              <Input
                 name={'translate'}
-                status={(value.errors.translate && value.touched.translate)
-                  ? 'error'
-                  : undefined}
-                value={value.values.translate}
-                placeholder={'перевод'}
+                status={
+                  (
+                    !currentWordCorrectness.translate
+                    && isSubmittedFirstStep
+                  )
+                    ? 'error'
+                    : undefined
+                }
+                value={values.translate}
+                placeholder={'translate'}
                 size={'large'}
                 style={{
                   fontSize: '1.3vw',
                   width: '15vw',
+                  background: currentWordCorrectness.translate
+                  && isSubmittedFirstStep ? 'rgba(33,179,5,0.35)' : '#fff',
                 }}
-                onChange={handleChange}
-                onFocus={handleFocus}
-                onBlur={handleBlur}
+                onChange={eventHandleFieldChanged}
+                onFocus={eventHandleFieldFocused}
+                onBlur={eventHandleFieldBlurred}
               />
               <Antd.Input
                 name={'simplePast'}
-                status={(value.errors.simplePast && value.touched.simplePast)
-                  ? 'error'
-                  : undefined}
-                value={value.values.simplePast}
+                status={
+                  (
+                    !currentWordCorrectness.simplePast
+                    && isSubmittedFirstStep
+                  )
+                    ? 'error'
+                    : undefined
+                }
+                value={values.simplePast}
                 placeholder={'simple past'}
                 size={'large'}
                 style={{
                   fontSize: '1.3vw',
                   width: '15vw',
+                  background: currentWordCorrectness.simplePast
+                  && touched.simplePast
+                  && isSubmittedFirstStep ? 'rgba(33,179,5,0.35)' : '',
                 }}
-                onChange={handleChange}
-                onFocus={handleFocus}
-                onBlur={handleBlur}
+                onChange={eventHandleFieldChanged}
+                onFocus={eventHandleFieldFocused}
+                onBlur={eventHandleFieldBlurred}
               />
               <ScButton
                 type={'primary'}
@@ -162,36 +291,67 @@ export function App() {
                   width: '15vw',
                   height: '100%',
                 }}
-                onClick={() => submittedFirstStep($form.getState())}
+                onClick={() => {
+                  submitFirstStep();
+                }}
               >
-                {'meaning check'}
+                {'check'}
               </ScButton>
             </Antd.Space.Compact>
           </ScMainRow>
-          <Antd.Divider />
+          <Antd.Divider/>
           <ScWordInSentenceRow
-            $disable={
-              !Boolean(value.values.translate)
-              || !Boolean(value.values.simplePast)
-            }
+            $enable={ isFirstStepDone }
           >
             <ScVerb>
-              {'1 / 9'}
+              {`${String(quiz.tensesIndex + 1)} / ${String(quiz.tensesList.length)}`}
             </ScVerb>
-            <p>
-              {'он говорит -'}
+            <ScTenseAndPronounce>
+              {
+                `${
+                  QuizMapTableCellNumberToTensesNaming[Number(
+                    quiz.tensesList[quiz.tensesIndex].slice(0, 1),
+                  )]
+                } with "${
+                  quizMapNumberToPronoun[Number(
+                    quiz.tensesList[quiz.tensesIndex].slice(1, 2),
+                  )]
+                }" pronoun`
+              }
               &nbsp;
-            </p>
+            </ScTenseAndPronounce>
             <Antd.Space.Compact
-              style={{ alignItems: 'stretch', height: '3vw' }}
+              style={{
+                alignItems: 'stretch',
+                height: '3vw',
+              }}
             >
+
               <Antd.Input
-                placeholder={'перевод'}
+                name={'usageInSentence'}
+                status={
+                  (
+                    !currentWordCorrectness.usageInSentence
+                    && isSubmittedSecondStep
+                    && isSubmittedFirstStep
+                  )
+                    ? 'error'
+                    : undefined
+                }
+                value={values.usageInSentence}
+                placeholder={'usage in sentence'}
                 size={'large'}
                 style={{
                   fontSize: '1.3vw',
                   width: '15vw',
+                  background: currentWordCorrectness.usageInSentence
+                  && touched.usageInSentence
+                  && isSubmittedFirstStep
+                  && isSubmittedSecondStep ? 'rgba(33,179,5,0.35)' : '',
                 }}
+                onChange={eventHandleFieldChanged}
+                onFocus={eventHandleFieldFocused}
+                onBlur={eventHandleFieldBlurred}
               />
               <ScButton
                 type={'primary'}
@@ -200,46 +360,77 @@ export function App() {
                   width: '15vw',
                   height: 'auto',
                 }}
-                onClick={() => submittedSecondStep()}
+                onClick={() => {
+                  submitSecondStep();
+                }}
               >
                 {'check'}
               </ScButton>
             </Antd.Space.Compact>
           </ScWordInSentenceRow>
-          {/* {'1/9 Вопрос в будущем с we'} */}
-          {/* <Input */}
-          {/*   placeholder={'вопрос со словом have'} */}
-          {/*   size={'large'} */}
-          {/*   style={{ */}
-          {/*     fontSize: '1.5vw', */}
-          {/*     width: '25vw', */}
-          {/*     textAlign: 'center', */}
-          {/*   }} */}
-          {/* /> */}
-          <pre>
-            {
-              JSON.stringify(value, null, 2)
-            }
-          </pre>
+          {/* <pre> */}
+          {/*   values:{ */}
+          {/*   JSON.stringify(values, null, 2) */}
+          {/* }<br/> */}
+          {/*   currentWordCorrectness:{ */}
+          {/*   JSON.stringify(currentWordCorrectness, null, 2) */}
+          {/* }<br/> */}
+          {/*   touched:{ */}
+          {/*   JSON.stringify(touched, null, 2) */}
+          {/* }<br/> */}
+          {/* </pre> */}
+          {/* <pre> */}
+          {/*   { */}
+          {/*     JSON.stringify(quiz, null, 2) */}
+          {/*   } */}
+          {/* </pre> */}
         </Content>
       </Antd.Layout>
       <Antd.Modal
-        title={'Basic Modal'}
-        open={isModalOpen}
-        onOk={handleOk}
+        // title={'Basic Modal'}
+        open={isVerbModalOpen}
+        onOk={handleCloseVerbModal}
+        onCancel={handleCloseVerbModal}
         footer={[
           <Antd.Button
             key={'button'}
             type={'primary'}
-            onClick={handleOk}
+            onClick={handleCloseVerbModal}
           >
             {'Hide'}
           </Antd.Button>,
         ]}
+        centered
       >
-        <p>{'Some contents...'}</p>
-        <p>{'Some contents...'}</p>
-        <p>{'Some contents...'}</p>
+        <ScModalContentContainer>
+          <p>Additional info: <i>{curVerb.addInfo}</i></p>
+          <p>Перевод: <i>{curVerb.ru}</i></p>
+          <p>Simple past: <i>{curVerb.simplePast}</i></p>
+        </ScModalContentContainer>
+      </Antd.Modal>
+      <Antd.Modal
+        centered
+        // title={'Basic Modal'}
+        open={isHintModalOpen}
+        onOk={handleCloseHintModal}
+        onCancel={handleCloseHintModal}
+        footer={[
+          <Antd.Button
+            key={'button'}
+            type={'primary'}
+            onClick={handleCloseHintModal}
+          >
+            {'Hide'}
+          </Antd.Button>,
+        ]}
+        width={'50vw'}
+      >
+        <img
+          src={String(imageTensesMatrix)}
+          alt=""
+          width="100%"
+          style={{ marginTop: '5vw' }}
+        />
       </Antd.Modal>
     </Antd.ConfigProvider>
   );
