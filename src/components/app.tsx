@@ -1,5 +1,5 @@
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Divider, Input, Layout, Modal, Space } from 'antd';
+import { Button, Divider, Input, Layout, Space } from 'antd';
 import confetti, { type Options } from 'canvas-confetti';
 import { useUnit } from 'effector-react';
 import React, { useEffect, useState } from 'react';
@@ -24,16 +24,18 @@ import {
   retryMistakes,
 } from '../quiz';
 import { QuizMapTableCellNumberToTensesNaming } from '../quiz-map-table-cell-number-to-tenses-naming';
+import { Dialog } from './dialog';
 import { QuizResults } from './quiz-results';
 import { QuizSetup } from './quiz-setup';
 import { VerbDetails } from './verb-details';
 import { VerbHistoryModal } from './verb-history-modal';
 
-const Shell = styled(Layout)`
+const PageContent = styled.div`
   position: relative;
-  flex: 1;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  min-height: 100vh;
+  min-height: 100%;
   background: #f5f5f5;
 
   > main {
@@ -206,8 +208,8 @@ export function App() {
     setModal(null);
   }
 
-  return (
-    <Shell>
+  const page = (
+    <PageContent>
       <Toolbar
         $overlay={Boolean(task)}
       >
@@ -353,38 +355,49 @@ export function App() {
               </Row>
             </>
           )}
-          <Modal
-            title={task.verb.en}
-            open={modal === 'verb'}
-            onCancel={closeModal}
-            footer={null}
-            centered
-          >
-            <VerbDetails
-              verb={task.verb}
-            />
-          </Modal>
         </Exercise>
       )}
-      <Modal
+    </PageContent>
+  );
+
+  return (
+    <Layout>
+      <div
+        className="page-scroll"
+        role="region"
+        aria-label="Тренажёр глаголов"
+        tabIndex={0}
+      >
+        {page}
+      </div>
+      {task && (
+        <Dialog
+          title={task.verb.en}
+          open={modal === 'verb'}
+          onClose={closeModal}
+        >
+          <VerbDetails
+            verb={task.verb}
+          />
+        </Dialog>
+      )}
+      <Dialog
         title="Tenses Matrix"
         open={modal === 'matrix'}
-        onCancel={closeModal}
-        footer={null}
+        onClose={closeModal}
         width="fit-content"
         style={{ maxWidth: '70vw' }}
-        centered
       >
         <img
           src={imageTensesMatrix}
           alt="Образование вопросов, утверждений и отрицаний в Future Simple, Present Simple и Past Simple"
           style={{ display: 'block', maxWidth: '100%', maxHeight: '70vh', maxBlockSize: '70dvh', margin: '0 auto' }}
         />
-      </Modal>
+      </Dialog>
       <VerbHistoryModal
         open={modal === 'history'}
         onClose={closeModal}
       />
-    </Shell>
+    </Layout>
   );
 }

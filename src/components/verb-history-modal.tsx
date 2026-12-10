@@ -1,4 +1,4 @@
-import { Alert, Button, Modal } from 'antd';
+import { Alert, Button } from 'antd';
 import { useUnit } from 'effector-react';
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
@@ -9,6 +9,7 @@ import {
   serializeVerbHistory,
 } from '../verb-history';
 import { VERBS_SHUFFLED } from '../verbs_shuffled';
+import { Dialog } from './dialog';
 
 const Panel = styled.div`
   display: grid;
@@ -113,12 +114,11 @@ export function VerbHistoryModal({ open, onClose }: ModalProps) {
   }
 
   return (
-    <Modal
+    <Dialog
       title="Статистика по глаголам"
       open={open}
-      onCancel={onClose}
+      onClose={onClose}
       width={760}
-      footer={null}
     >
       <Panel
         lang="ru"
@@ -198,6 +198,6 @@ export function VerbHistoryModal({ open, onClose }: ModalProps) {
           />
         )}
       </Panel>
-    </Modal>
+    </Dialog>
   );
 }
