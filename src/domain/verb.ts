@@ -1,6 +1,8 @@
 export type Verb = {
   en: string;
   ru: string;
-  simplePast: string | null;
+  otherTranslations?: string[];
+  simplePast: string;
+  otherPastForms?: string[];
   addInfo: string;
 }

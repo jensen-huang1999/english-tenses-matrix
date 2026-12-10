@@ -18,6 +18,7 @@ import {
   eventSubmittedSecondStep,
 } from '../form-model';
 import '../quiz';
+import { VerbDetails } from './verb-details';
 import imageTensesMatrix from '../images/tenses-matrix.png';
 import { $currentWordCorrectness, $quiz, $done } from '../quiz';
 import { quizMapNumberToPronoun } from '../quiz-map-number-to-pronoun';
@@ -91,12 +92,6 @@ const ScVerb = styled.div`
     //}
 `;
 
-const ScModalContentContainer = styled.div`
-    & p {
-        margin: 0;
-        font-size: 18px;
-    }
-`;
 const ScTenseAndPronounce = styled.div`
     font-size: 1.1vw;
     width: 11vw;
@@ -402,11 +397,9 @@ export function App() {
         ]}
         centered
       >
-        <ScModalContentContainer>
-          <p>Additional info: <i>{curVerb.addInfo}</i></p>
-          <p>Перевод: <i>{curVerb.ru}</i></p>
-          <p>Simple past: <i>{curVerb.simplePast}</i></p>
-        </ScModalContentContainer>
+        <VerbDetails
+          verb={curVerb}
+        />
       </Antd.Modal>
       <Antd.Modal
         centered
