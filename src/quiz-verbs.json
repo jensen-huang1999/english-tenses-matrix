@@ -1,6 +1,8 @@
 [
   {
     "en": "be",
+    "bncVerbRank": 1,
+    "isIrregular": true,
     "ru": "быть",
     "simplePast": "was",
     "otherPastForms": [
@@ -14,6 +16,8 @@
   },
   {
     "en": "have",
+    "bncVerbRank": 2,
+    "isIrregular": true,
     "ru": "иметь",
     "simplePast": "had",
     "otherTranslations": [
@@ -23,6 +27,8 @@
   },
   {
     "en": "do",
+    "bncVerbRank": 3,
+    "isIrregular": true,
     "ru": "делать",
     "simplePast": "did",
     "otherTranslations": [
@@ -33,6 +39,8 @@
   },
   {
     "en": "say",
+    "bncVerbRank": 5,
+    "isIrregular": true,
     "ru": "говорить",
     "simplePast": "said",
     "otherTranslations": [
@@ -43,6 +51,8 @@
   },
   {
     "en": "go",
+    "bncVerbRank": 10,
+    "isIrregular": true,
     "ru": "идти",
     "simplePast": "went",
     "otherTranslations": [
@@ -54,6 +64,8 @@
   },
   {
     "en": "get",
+    "bncVerbRank": 8,
+    "isIrregular": true,
     "ru": "получать",
     "simplePast": "got",
     "otherTranslations": [
@@ -65,6 +77,8 @@
   },
   {
     "en": "make",
+    "bncVerbRank": 9,
+    "isIrregular": true,
     "ru": "делать",
     "simplePast": "made",
     "otherTranslations": [
@@ -76,6 +90,8 @@
   },
   {
     "en": "know",
+    "bncVerbRank": 12,
+    "isIrregular": true,
     "ru": "знать",
     "simplePast": "knew",
     "otherTranslations": [
@@ -85,6 +101,8 @@
   },
   {
     "en": "think",
+    "bncVerbRank": 15,
+    "isIrregular": true,
     "ru": "думать",
     "simplePast": "thought",
     "otherTranslations": [
@@ -95,6 +113,8 @@
   },
   {
     "en": "take",
+    "bncVerbRank": 13,
+    "isIrregular": true,
     "ru": "брать",
     "simplePast": "took",
     "otherTranslations": [
@@ -107,6 +127,8 @@
   },
   {
     "en": "see",
+    "bncVerbRank": 11,
+    "isIrregular": true,
     "ru": "видеть",
     "simplePast": "saw",
     "otherTranslations": [
@@ -118,6 +140,8 @@
   },
   {
     "en": "come",
+    "bncVerbRank": 16,
+    "isIrregular": true,
     "ru": "приходить",
     "simplePast": "came",
     "otherTranslations": [
@@ -129,6 +153,8 @@
   },
   {
     "en": "want",
+    "bncVerbRank": 23,
+    "isIrregular": false,
     "ru": "хотеть",
     "simplePast": "wanted",
     "otherTranslations": [
@@ -138,6 +164,8 @@
   },
   {
     "en": "look",
+    "bncVerbRank": 18,
+    "isIrregular": false,
     "ru": "смотреть",
     "simplePast": "looked",
     "otherTranslations": [
@@ -148,6 +176,8 @@
   },
   {
     "en": "use",
+    "bncVerbRank": 21,
+    "isIrregular": false,
     "ru": "использовать",
     "simplePast": "used",
     "otherTranslations": [
@@ -158,6 +188,8 @@
   },
   {
     "en": "find",
+    "bncVerbRank": 22,
+    "isIrregular": true,
     "ru": "находить",
     "simplePast": "found",
     "otherTranslations": [
@@ -169,6 +201,8 @@
   },
   {
     "en": "give",
+    "bncVerbRank": 17,
+    "isIrregular": true,
     "ru": "давать",
     "simplePast": "gave",
     "otherTranslations": [
@@ -180,6 +214,8 @@
   },
   {
     "en": "tell",
+    "bncVerbRank": 24,
+    "isIrregular": true,
     "ru": "рассказывать",
     "simplePast": "told",
     "otherTranslations": [
@@ -192,6 +228,8 @@
   },
   {
     "en": "work",
+    "bncVerbRank": 30,
+    "isIrregular": false,
     "ru": "работать",
     "simplePast": "worked",
     "otherTranslations": [
@@ -203,6 +241,8 @@
   },
   {
     "en": "call",
+    "bncVerbRank": 38,
+    "isIrregular": false,
     "ru": "звонить",
     "simplePast": "called",
     "otherTranslations": [
@@ -214,6 +254,8 @@
   },
   {
     "en": "try",
+    "bncVerbRank": 37,
+    "isIrregular": false,
     "ru": "пытаться",
     "simplePast": "tried",
     "otherTranslations": [
@@ -225,6 +267,8 @@
   },
   {
     "en": "ask",
+    "bncVerbRank": 35,
+    "isIrregular": false,
     "ru": "спрашивать",
     "simplePast": "asked",
     "otherTranslations": [
@@ -236,6 +280,8 @@
   },
   {
     "en": "need",
+    "bncVerbRank": 31,
+    "isIrregular": false,
     "ru": "нуждаться",
     "simplePast": "needed",
     "otherTranslations": [
@@ -247,6 +293,8 @@
   },
   {
     "en": "feel",
+    "bncVerbRank": 32,
+    "isIrregular": true,
     "ru": "чувствовать",
     "simplePast": "felt",
     "otherTranslations": [
@@ -257,6 +305,8 @@
   },
   {
     "en": "become",
+    "bncVerbRank": 28,
+    "isIrregular": true,
     "ru": "становиться",
     "simplePast": "became",
     "otherTranslations": [
@@ -266,6 +316,8 @@
   },
   {
     "en": "leave",
+    "bncVerbRank": 29,
+    "isIrregular": true,
     "ru": "уходить",
     "simplePast": "left",
     "otherTranslations": [
@@ -277,6 +329,8 @@
   },
   {
     "en": "put",
+    "bncVerbRank": 26,
+    "isIrregular": true,
     "ru": "класть",
     "simplePast": "put",
     "otherTranslations": [
@@ -288,6 +342,8 @@
   },
   {
     "en": "mean",
+    "bncVerbRank": 27,
+    "isIrregular": true,
     "ru": "означать",
     "simplePast": "meant",
     "otherTranslations": [
@@ -299,6 +355,8 @@
   },
   {
     "en": "keep",
+    "bncVerbRank": 40,
+    "isIrregular": true,
     "ru": "держать",
     "simplePast": "kept",
     "otherTranslations": [
@@ -310,6 +368,8 @@
   },
   {
     "en": "let",
+    "bncVerbRank": 75,
+    "isIrregular": true,
     "ru": "позволять",
     "simplePast": "let",
     "otherTranslations": [
@@ -321,6 +381,8 @@
   },
   {
     "en": "begin",
+    "bncVerbRank": 44,
+    "isIrregular": true,
     "ru": "начинать",
     "simplePast": "began",
     "otherTranslations": [
@@ -330,6 +392,8 @@
   },
   {
     "en": "seem",
+    "bncVerbRank": 33,
+    "isIrregular": false,
     "ru": "казаться",
     "simplePast": "seemed",
     "otherTranslations": [
@@ -339,6 +403,8 @@
   },
   {
     "en": "help",
+    "bncVerbRank": 48,
+    "isIrregular": false,
     "ru": "помогать",
     "simplePast": "helped",
     "otherTranslations": [
@@ -348,6 +414,8 @@
   },
   {
     "en": "talk",
+    "bncVerbRank": 66,
+    "isIrregular": false,
     "ru": "разговаривать",
     "simplePast": "talked",
     "otherTranslations": [
@@ -358,6 +426,8 @@
   },
   {
     "en": "turn",
+    "bncVerbRank": 42,
+    "isIrregular": false,
     "ru": "поворачивать",
     "simplePast": "turned",
     "otherTranslations": [
@@ -369,6 +439,8 @@
   },
   {
     "en": "start",
+    "bncVerbRank": 49,
+    "isIrregular": false,
     "ru": "начинать",
     "simplePast": "started",
     "otherTranslations": [
@@ -379,6 +451,8 @@
   },
   {
     "en": "show",
+    "bncVerbRank": 36,
+    "isIrregular": true,
     "ru": "показывать",
     "simplePast": "showed",
     "otherTranslations": [
@@ -388,6 +462,8 @@
   },
   {
     "en": "hear",
+    "bncVerbRank": 56,
+    "isIrregular": true,
     "ru": "слышать",
     "simplePast": "heard",
     "otherTranslations": [
@@ -397,6 +473,8 @@
   },
   {
     "en": "play",
+    "bncVerbRank": 54,
+    "isIrregular": false,
     "ru": "играть",
     "simplePast": "played",
     "otherTranslations": [
@@ -407,6 +485,8 @@
   },
   {
     "en": "run",
+    "bncVerbRank": 50,
+    "isIrregular": true,
     "ru": "бегать",
     "simplePast": "ran",
     "otherTranslations": [
@@ -418,6 +498,8 @@
   },
   {
     "en": "move",
+    "bncVerbRank": 53,
+    "isIrregular": false,
     "ru": "двигаться",
     "simplePast": "moved",
     "otherTranslations": [
@@ -429,6 +511,8 @@
   },
   {
     "en": "like",
+    "bncVerbRank": 46,
+    "isIrregular": false,
     "ru": "нравиться",
     "simplePast": "liked",
     "otherTranslations": [
@@ -438,6 +522,8 @@
   },
   {
     "en": "live",
+    "bncVerbRank": 62,
+    "isIrregular": false,
     "ru": "жить",
     "simplePast": "lived",
     "otherTranslations": [
@@ -447,6 +533,8 @@
   },
   {
     "en": "believe",
+    "bncVerbRank": 58,
+    "isIrregular": false,
     "ru": "верить",
     "simplePast": "believed",
     "otherTranslations": [
@@ -457,6 +545,8 @@
   },
   {
     "en": "hold",
+    "bncVerbRank": 41,
+    "isIrregular": true,
     "ru": "держать",
     "simplePast": "held",
     "otherTranslations": [
@@ -468,6 +558,8 @@
   },
   {
     "en": "bring",
+    "bncVerbRank": 45,
+    "isIrregular": true,
     "ru": "приносить",
     "simplePast": "brought",
     "otherTranslations": [
@@ -479,6 +571,8 @@
   },
   {
     "en": "happen",
+    "bncVerbRank": 64,
+    "isIrregular": false,
     "ru": "происходить",
     "simplePast": "happened",
     "otherTranslations": [
@@ -490,6 +584,8 @@
   },
   {
     "en": "write",
+    "bncVerbRank": 51,
+    "isIrregular": true,
     "ru": "писать",
     "simplePast": "wrote",
     "otherTranslations": [
@@ -500,6 +596,8 @@
   },
   {
     "en": "provide",
+    "bncVerbRank": 39,
+    "isIrregular": false,
     "ru": "предоставлять",
     "simplePast": "provided",
     "otherTranslations": [
@@ -510,6 +608,8 @@
   },
   {
     "en": "sit",
+    "bncVerbRank": 69,
+    "isIrregular": true,
     "ru": "сидеть",
     "simplePast": "sat",
     "otherTranslations": [
@@ -520,6 +620,8 @@
   },
   {
     "en": "stand",
+    "bncVerbRank": 63,
+    "isIrregular": true,
     "ru": "стоять",
     "simplePast": "stood",
     "otherTranslations": [
@@ -530,6 +632,8 @@
   },
   {
     "en": "lose",
+    "bncVerbRank": 78,
+    "isIrregular": true,
     "ru": "терять",
     "simplePast": "lost",
     "otherTranslations": [
@@ -541,6 +645,8 @@
   },
   {
     "en": "pay",
+    "bncVerbRank": 55,
+    "isIrregular": true,
     "ru": "платить",
     "simplePast": "paid",
     "otherTranslations": [
@@ -551,6 +657,8 @@
   },
   {
     "en": "meet",
+    "bncVerbRank": 60,
+    "isIrregular": true,
     "ru": "встречать",
     "simplePast": "met",
     "otherTranslations": [
@@ -562,6 +670,8 @@
   },
   {
     "en": "include",
+    "bncVerbRank": 57,
+    "isIrregular": false,
     "ru": "включать",
     "simplePast": "included",
     "otherTranslations": [
@@ -572,6 +682,8 @@
   },
   {
     "en": "continue",
+    "bncVerbRank": 77,
+    "isIrregular": false,
     "ru": "продолжать",
     "simplePast": "continued",
     "otherTranslations": [
@@ -582,6 +694,8 @@
   },
   {
     "en": "set",
+    "bncVerbRank": 52,
+    "isIrregular": true,
     "ru": "устанавливать",
     "simplePast": "set",
     "otherTranslations": [
@@ -593,6 +707,8 @@
   },
   {
     "en": "learn",
+    "bncVerbRank": 118,
+    "isIrregular": true,
     "ru": "учиться",
     "simplePast": "learned",
     "otherPastForms": [
@@ -608,6 +724,8 @@
   },
   {
     "en": "change",
+    "bncVerbRank": 81,
+    "isIrregular": false,
     "ru": "менять",
     "simplePast": "changed",
     "otherTranslations": [
@@ -620,6 +738,8 @@
   },
   {
     "en": "lead",
+    "bncVerbRank": 61,
+    "isIrregular": true,
     "ru": "вести",
     "simplePast": "led",
     "otherTranslations": [
@@ -627,10 +747,12 @@
       "приводить",
       "возглавлять"
     ],
-    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">lead</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">leads</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">led</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">led</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">leading</td></tr></tbody></table><p>Глагол lead произносится /liːd/, формы led — /led/. За lead to можно поставить как место назначения, так и результат.</p><p><strong lang=\"en\">lead to a delay</strong> — привести к задержке.</p><blockquote><p lang=\"en\">This path leads to a quiet beach.</p><p>Эта тропинка ведёт к тихому пляжу.</p></blockquote>"
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">lead</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">leads</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">led</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">led</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">leading</td></tr></tbody></table><p>Глагол lead произносится /liːd/, формы led — /led/. За lead to можно поставить как место назначения, так и результат.</p><p><strong lang=\"en\">lead to a delay</strong> — привести к задержке.</p><blockquote><p lang=\"en\">This path leads to a quiet beach.</p><p>Эта тропинка ведёт к тихому пляжу.</p></blockquote>"
   },
   {
     "en": "understand",
+    "bncVerbRank": 91,
+    "isIrregular": true,
     "ru": "понимать",
     "simplePast": "understood",
     "otherTranslations": [
@@ -640,6 +762,8 @@
   },
   {
     "en": "watch",
+    "bncVerbRank": 113,
+    "isIrregular": false,
     "ru": "смотреть",
     "simplePast": "watched",
     "otherTranslations": [
@@ -651,6 +775,8 @@
   },
   {
     "en": "follow",
+    "bncVerbRank": 43,
+    "isIrregular": false,
     "ru": "следовать",
     "simplePast": "followed",
     "otherTranslations": [
@@ -662,6 +788,8 @@
   },
   {
     "en": "stop",
+    "bncVerbRank": 86,
+    "isIrregular": false,
     "ru": "останавливать",
     "simplePast": "stopped",
     "otherTranslations": [
@@ -673,6 +801,8 @@
   },
   {
     "en": "create",
+    "bncVerbRank": 104,
+    "isIrregular": false,
     "ru": "создавать",
     "simplePast": "created",
     "otherTranslations": [
@@ -683,6 +813,8 @@
   },
   {
     "en": "speak",
+    "bncVerbRank": 85,
+    "isIrregular": true,
     "ru": "говорить",
     "simplePast": "spoke",
     "otherTranslations": [
@@ -693,6 +825,8 @@
   },
   {
     "en": "read",
+    "bncVerbRank": 74,
+    "isIrregular": true,
     "ru": "читать",
     "simplePast": "read",
     "otherTranslations": [
@@ -703,6 +837,8 @@
   },
   {
     "en": "allow",
+    "bncVerbRank": 59,
+    "isIrregular": false,
     "ru": "позволять",
     "simplePast": "allowed",
     "otherTranslations": [
@@ -713,6 +849,8 @@
   },
   {
     "en": "add",
+    "bncVerbRank": 79,
+    "isIrregular": false,
     "ru": "добавлять",
     "simplePast": "added",
     "otherTranslations": [
@@ -724,6 +862,8 @@
   },
   {
     "en": "spend",
+    "bncVerbRank": 99,
+    "isIrregular": true,
     "ru": "тратить",
     "simplePast": "spent",
     "otherTranslations": [
@@ -734,6 +874,8 @@
   },
   {
     "en": "grow",
+    "bncVerbRank": 122,
+    "isIrregular": true,
     "ru": "расти",
     "simplePast": "grew",
     "otherTranslations": [
@@ -745,6 +887,8 @@
   },
   {
     "en": "open",
+    "bncVerbRank": 95,
+    "isIrregular": false,
     "ru": "открывать",
     "simplePast": "opened",
     "otherTranslations": [
@@ -756,6 +900,8 @@
   },
   {
     "en": "walk",
+    "bncVerbRank": 105,
+    "isIrregular": false,
     "ru": "ходить",
     "simplePast": "walked",
     "otherTranslations": [
@@ -767,6 +913,8 @@
   },
   {
     "en": "win",
+    "bncVerbRank": 90,
+    "isIrregular": true,
     "ru": "побеждать",
     "simplePast": "won",
     "otherTranslations": [
@@ -777,6 +925,8 @@
   },
   {
     "en": "offer",
+    "bncVerbRank": 70,
+    "isIrregular": false,
     "ru": "предлагать",
     "simplePast": "offered",
     "otherTranslations": [
@@ -787,6 +937,8 @@
   },
   {
     "en": "remember",
+    "bncVerbRank": 82,
+    "isIrregular": false,
     "ru": "помнить",
     "simplePast": "remembered",
     "otherTranslations": [
@@ -797,6 +949,8 @@
   },
   {
     "en": "love",
+    "bncVerbRank": 150,
+    "isIrregular": false,
     "ru": "любить",
     "simplePast": "loved",
     "otherTranslations": [
@@ -807,6 +961,8 @@
   },
   {
     "en": "consider",
+    "bncVerbRank": 71,
+    "isIrregular": false,
     "ru": "рассматривать",
     "simplePast": "considered",
     "otherTranslations": [
@@ -817,6 +973,8 @@
   },
   {
     "en": "appear",
+    "bncVerbRank": 67,
+    "isIrregular": false,
     "ru": "появляться",
     "simplePast": "appeared",
     "otherTranslations": [
@@ -827,6 +985,8 @@
   },
   {
     "en": "buy",
+    "bncVerbRank": 84,
+    "isIrregular": true,
     "ru": "покупать",
     "simplePast": "bought",
     "otherTranslations": [
@@ -837,6 +997,8 @@
   },
   {
     "en": "wait",
+    "bncVerbRank": 107,
+    "isIrregular": false,
     "ru": "ждать",
     "simplePast": "waited",
     "otherTranslations": [
@@ -847,6 +1009,8 @@
   },
   {
     "en": "serve",
+    "bncVerbRank": 140,
+    "isIrregular": false,
     "ru": "обслуживать",
     "simplePast": "served",
     "otherTranslations": [
@@ -857,6 +1021,8 @@
   },
   {
     "en": "die",
+    "bncVerbRank": 102,
+    "isIrregular": false,
     "ru": "умирать",
     "simplePast": "died",
     "otherTranslations": [
@@ -867,6 +1033,8 @@
   },
   {
     "en": "send",
+    "bncVerbRank": 87,
+    "isIrregular": true,
     "ru": "отправлять",
     "simplePast": "sent",
     "otherTranslations": [
@@ -878,6 +1046,8 @@
   },
   {
     "en": "expect",
+    "bncVerbRank": 73,
+    "isIrregular": false,
     "ru": "ожидать",
     "simplePast": "expected",
     "otherTranslations": [
@@ -888,6 +1058,8 @@
   },
   {
     "en": "build",
+    "bncVerbRank": 97,
+    "isIrregular": true,
     "ru": "строить",
     "simplePast": "built",
     "otherTranslations": [
@@ -899,6 +1071,8 @@
   },
   {
     "en": "stay",
+    "bncVerbRank": 128,
+    "isIrregular": false,
     "ru": "оставаться",
     "simplePast": "stayed",
     "otherTranslations": [
@@ -909,6 +1083,8 @@
   },
   {
     "en": "fall",
+    "bncVerbRank": 80,
+    "isIrregular": true,
     "ru": "падать",
     "simplePast": "fell",
     "otherTranslations": [
@@ -920,6 +1096,8 @@
   },
   {
     "en": "cut",
+    "bncVerbRank": 126,
+    "isIrregular": true,
     "ru": "резать",
     "simplePast": "cut",
     "otherTranslations": [
@@ -931,6 +1109,8 @@
   },
   {
     "en": "reach",
+    "bncVerbRank": 96,
+    "isIrregular": false,
     "ru": "достигать",
     "simplePast": "reached",
     "otherTranslations": [
@@ -942,6 +1122,8 @@
   },
   {
     "en": "kill",
+    "bncVerbRank": 143,
+    "isIrregular": false,
     "ru": "убивать",
     "simplePast": "killed",
     "otherTranslations": [
@@ -952,6 +1134,8 @@
   },
   {
     "en": "remain",
+    "bncVerbRank": 83,
+    "isIrregular": false,
     "ru": "оставаться",
     "simplePast": "remained",
     "otherTranslations": [
@@ -962,6 +1146,8 @@
   },
   {
     "en": "suggest",
+    "bncVerbRank": 72,
+    "isIrregular": false,
     "ru": "предлагать",
     "simplePast": "suggested",
     "otherTranslations": [
@@ -972,6 +1158,8 @@
   },
   {
     "en": "raise",
+    "bncVerbRank": 114,
+    "isIrregular": false,
     "ru": "поднимать",
     "simplePast": "raised",
     "otherTranslations": [
@@ -983,6 +1171,8 @@
   },
   {
     "en": "pass",
+    "bncVerbRank": 110,
+    "isIrregular": false,
     "ru": "проходить",
     "simplePast": "passed",
     "otherTranslations": [
@@ -994,6 +1184,8 @@
   },
   {
     "en": "sell",
+    "bncVerbRank": 106,
+    "isIrregular": true,
     "ru": "продавать",
     "simplePast": "sold",
     "otherTranslations": [
@@ -1004,6 +1196,8 @@
   },
   {
     "en": "require",
+    "bncVerbRank": 76,
+    "isIrregular": false,
     "ru": "требовать",
     "simplePast": "required",
     "otherTranslations": [
@@ -1014,6 +1208,8 @@
   },
   {
     "en": "report",
+    "bncVerbRank": 123,
+    "isIrregular": false,
     "ru": "сообщать",
     "simplePast": "reported",
     "otherTranslations": [
@@ -1025,6 +1221,8 @@
   },
   {
     "en": "decide",
+    "bncVerbRank": 89,
+    "isIrregular": false,
     "ru": "решать",
     "simplePast": "decided",
     "otherTranslations": [
@@ -1035,6 +1233,8 @@
   },
   {
     "en": "pull",
+    "bncVerbRank": 165,
+    "isIrregular": false,
     "ru": "тянуть",
     "simplePast": "pulled",
     "otherTranslations": [
@@ -1043,5 +1243,1317 @@
       "дёргать"
     ],
     "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">pull</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">pulls</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">pulled</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">pulled</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">pulling</td></tr></tbody></table><p>На двери надпись Pull просит потянуть её на себя. Частица out обозначает движение наружу, например pull a drawer out.</p><p><strong lang=\"en\">pull over</strong> — съехать к обочине и остановиться.</p><blockquote><p lang=\"en\">The driver pulled over to let the ambulance pass.</p><p>Водитель остановился у обочины, чтобы пропустить скорую.</p></blockquote>"
+  },
+  {
+    "en": "carry",
+    "ru": "нести",
+    "bncVerbRank": 65,
+    "isIrregular": false,
+    "simplePast": "carried",
+    "otherTranslations": [
+      "носить",
+      "переносить",
+      "перевозить"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">carry</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">carries</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">carried</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">carried</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">carrying</td></tr></tbody></table><p>Carry обозначает перемещение или удерживание груза. После carry укажите предмет, а направление можно добавить с помощью to.</p><p><strong lang=\"en\">carry a suitcase</strong> — нести чемодан.</p><blockquote><p lang=\"en\">Could you carry this box to the kitchen?</p><p>Ты не мог бы отнести эту коробку на кухню?</p></blockquote>"
+  },
+  {
+    "en": "produce",
+    "ru": "производить",
+    "bncVerbRank": 68,
+    "isIrregular": false,
+    "simplePast": "produced",
+    "otherTranslations": [
+      "выпускать",
+      "создавать",
+      "вырабатывать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">produce</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">produces</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">produced</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">produced</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">producing</td></tr></tbody></table><p>Produce употребляется и о фабрике, выпускающей товар, и об источнике, вырабатывающем энергию. У глагола ударение падает на второй слог.</p><p><strong lang=\"en\">produce electricity</strong> — вырабатывать электричество.</p><blockquote><p lang=\"en\">The wind turbines produce enough electricity for the whole village.</p><p>Ветряки вырабатывают достаточно электричества для всей деревни.</p></blockquote>"
+  },
+  {
+    "en": "receive",
+    "ru": "получать",
+    "bncVerbRank": 88,
+    "isIrregular": false,
+    "simplePast": "received",
+    "otherTranslations": [
+      "получить",
+      "принимать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">receive</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">receives</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">received</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">received</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">receiving</td></tr></tbody></table><p>Receive описывает получение письма, посылки или известия. Отправителя можно назвать с помощью from.</p><p><strong lang=\"en\">receive a reply</strong> — получить ответ.</p><blockquote><p lang=\"en\">We received a postcard from our former neighbour.</p><p>Мы получили открытку от нашего бывшего соседа.</p></blockquote>"
+  },
+  {
+    "en": "develop",
+    "ru": "развивать",
+    "bncVerbRank": 92,
+    "isIrregular": false,
+    "simplePast": "developed",
+    "otherTranslations": [
+      "развиваться",
+      "разрабатывать",
+      "разработать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">develop</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">develops</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">developed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">developed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">developing</td></tr></tbody></table><p>У develop бывает дополнение, когда кто-то развивает навык или разрабатывает продукт. Для самостоятельного развития процесса дополнение не требуется.</p><p><strong lang=\"en\">develop a skill</strong> — развивать навык.</p><blockquote><p lang=\"en\">Maya developed her listening skills by interviewing local residents.</p><p>Майя развила умение слушать, беря интервью у местных жителей.</p></blockquote>"
+  },
+  {
+    "en": "describe",
+    "ru": "описывать",
+    "bncVerbRank": 93,
+    "isIrregular": false,
+    "simplePast": "described",
+    "otherTranslations": [
+      "описать",
+      "охарактеризовать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">describe</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">describes</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">described</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">described</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">describing</td></tr></tbody></table><p>Сначала укажите, что описывают, а слушателя присоедините через to. Оборот describe something as добавляет характеристику.</p><p><strong lang=\"en\">describe the route</strong> — описать маршрут.</p><blockquote><p lang=\"en\">Can you describe the missing bag to the station manager?</p><p>Можете описать пропавшую сумку начальнику станции?</p></blockquote>"
+  },
+  {
+    "en": "agree",
+    "ru": "соглашаться",
+    "bncVerbRank": 94,
+    "isIrregular": false,
+    "simplePast": "agreed",
+    "otherTranslations": [
+      "согласиться",
+      "договариваться",
+      "договориться"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">agree</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">agrees</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">agreed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">agreed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">agreeing</td></tr></tbody></table><p>Agree with указывает, с кем вы согласны. Agree on подходит для совместного решения, а agree to do something выражает согласие совершить действие.</p><p><strong lang=\"en\">agree on a date</strong> — договориться о дате.</p><blockquote><p lang=\"en\">We agreed on a date for the next rehearsal.</p><p>Мы договорились о дате следующей репетиции.</p></blockquote>"
+  },
+  {
+    "en": "involve",
+    "ru": "включать",
+    "bncVerbRank": 98,
+    "isIrregular": false,
+    "simplePast": "involved",
+    "otherTranslations": [
+      "включать в себя",
+      "подразумевать",
+      "вовлекать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">involve</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">involves</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">involved</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">involved</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">involving</td></tr></tbody></table><p>После involve ставят существительное или форму на -ing, когда объясняют, из чего состоит занятие. Involve someone in something означает вовлечь человека во что-либо.</p><p><strong lang=\"en\">involve working outdoors</strong> — предполагать работу на открытом воздухе.</p><blockquote><p lang=\"en\">The job involves working outdoors in all kinds of weather.</p><p>На этой должности приходится работать на открытом воздухе в любую погоду.</p></blockquote>"
+  },
+  {
+    "en": "return",
+    "ru": "возвращать",
+    "bncVerbRank": 100,
+    "isIrregular": false,
+    "simplePast": "returned",
+    "otherTranslations": [
+      "возвращаться",
+      "вернуть",
+      "вернуться"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">return</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">returns</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">returned</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">returned</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">returning</td></tr></tbody></table><p>Return to a place означает вернуться куда-либо, а return something to someone — вернуть кому-либо вещь. В сочетании return home предлог не нужен.</p><p><strong lang=\"en\">return a library book</strong> — вернуть книгу в библиотеку.</p><blockquote><p lang=\"en\">I returned the atlas to the library on Friday.</p><p>В пятницу я вернул атлас в библиотеку.</p></blockquote>"
+  },
+  {
+    "en": "draw",
+    "bncVerbRank": 101,
+    "isIrregular": true,
+    "ru": "рисовать",
+    "simplePast": "drew",
+    "otherTranslations": [
+      "нарисовать",
+      "тянуть",
+      "привлекать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">draw</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">draws</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">drew</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">drawn</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">drawing</td></tr></tbody></table><p>Draw a picture — нарисовать картину. В сочетании draw attention глагол означает «привлечь внимание».</p><p><strong lang=\"en\">draw a map</strong> — нарисовать карту.</p><blockquote><p lang=\"en\">Eva drew a map on the back of the envelope.</p><p>Ева нарисовала карту на обороте конверта.</p></blockquote>"
+  },
+  {
+    "en": "hope",
+    "ru": "надеяться",
+    "bncVerbRank": 103,
+    "isIrregular": false,
+    "simplePast": "hoped",
+    "otherTranslations": [
+      "понадеяться"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">hope</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">hopes</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">hoped</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">hoped</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">hoping</td></tr></tbody></table><p>Hope to do something описывает надежду самого говорящего на своё действие. После hope that можно назвать другого участника и его действие.</p><p><strong lang=\"en\">hope to see someone</strong> — надеяться увидеться с кем-либо.</p><blockquote><p lang=\"en\">We hope to see the northern lights tonight.</p><p>Мы надеемся сегодня ночью увидеть северное сияние.</p></blockquote>"
+  },
+  {
+    "en": "cause",
+    "ru": "вызывать",
+    "bncVerbRank": 109,
+    "isIrregular": false,
+    "simplePast": "caused",
+    "otherTranslations": [
+      "причинять",
+      "вызвать",
+      "послужить причиной"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">cause</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">causes</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">caused</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">caused</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">causing</td></tr></tbody></table><p>После cause можно назвать последствие, например damage или delay. Конструкция cause someone to do something показывает, к какому действию привело событие.</p><p><strong lang=\"en\">cause a delay</strong> — вызвать задержку.</p><blockquote><p lang=\"en\">A loose cable caused a short delay before the concert.</p><p>Перед концертом из-за плохо закреплённого кабеля возникла небольшая задержка.</p></blockquote>"
+  },
+  {
+    "en": "lie",
+    "bncVerbRank": 111,
+    "isIrregular": true,
+    "ru": "лежать",
+    "simplePast": "lay",
+    "otherTranslations": [
+      "лечь",
+      "располагаться"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">lie</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">lies</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">lay</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">lain</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">lying</td></tr></tbody></table><p>В значении «лежать» глагол обходится без прямого дополнения. У другого глагола lie («лгать») прошедшая форма lied.</p><p><strong lang=\"en\">lie on the sofa</strong> — лежать на диване.</p><blockquote><p lang=\"en\">The keys lay on the kitchen table all morning.</p><p>Ключи всё утро лежали на кухонном столе.</p></blockquote>"
+  },
+  {
+    "en": "accept",
+    "ru": "принимать",
+    "bncVerbRank": 112,
+    "isIrregular": false,
+    "simplePast": "accepted",
+    "otherTranslations": [
+      "принять",
+      "соглашаться на"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">accept</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">accepts</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">accepted</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">accepted</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">accepting</td></tr></tbody></table><p>Accept a gift, an invitation или an offer означает согласиться взять подарок или принять предложение. После accept that можно указать факт, который человек признаёт.</p><p><strong lang=\"en\">accept an invitation</strong> — принять приглашение.</p><blockquote><p lang=\"en\">Ravi accepted the invitation to speak at our school.</p><p>Рави принял приглашение выступить в нашей школе.</p></blockquote>"
+  },
+  {
+    "en": "base",
+    "ru": "основывать",
+    "bncVerbRank": 115,
+    "isIrregular": false,
+    "simplePast": "based",
+    "otherTranslations": [
+      "основываться",
+      "базировать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">base</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">bases</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">based</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">based</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">basing</td></tr></tbody></table><p>В конструкции base something on something сначала называют вывод или решение, затем его основание. В пассивной форме часто встречается be based on.</p><p><strong lang=\"en\">base a decision on evidence</strong> — основывать решение на фактических данных.</p><blockquote><p lang=\"en\">The author based the story on her grandfather’s letters.</p><p>Писательница положила в основу рассказа письма своего дедушки.</p></blockquote>"
+  },
+  {
+    "en": "apply",
+    "ru": "применять",
+    "bncVerbRank": 116,
+    "isIrregular": false,
+    "simplePast": "applied",
+    "otherTranslations": [
+      "применяться",
+      "наносить",
+      "подавать заявление"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">apply</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">applies</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">applied</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">applied</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">applying</td></tr></tbody></table><p>Apply for a job означает подавать заявление на работу. Apply to a person or situation показывает, на кого или на что распространяется правило.</p><p><strong lang=\"en\">apply for a grant</strong> — подать заявку на грант.</p><blockquote><p lang=\"en\">The same rule applies to both teams.</p><p>Одно и то же правило действует для обеих команд.</p></blockquote>"
+  },
+  {
+    "en": "break",
+    "bncVerbRank": 117,
+    "isIrregular": true,
+    "ru": "ломать",
+    "simplePast": "broke",
+    "otherTranslations": [
+      "сломать",
+      "разбивать",
+      "ломаться"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">break</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">breaks</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">broke</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">broken</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">breaking</td></tr></tbody></table><p>Break может означать и «сломать что-то», и «сломаться». Предмет, который сломался, во втором случае становится подлежащим.</p><p><strong lang=\"en\">break a promise</strong> — нарушить обещание.</p><blockquote><p lang=\"en\">One of the wheels broke on the way home.</p><p>По дороге домой одно из колёс сломалось.</p></blockquote>"
+  },
+  {
+    "en": "explain",
+    "ru": "объяснять",
+    "bncVerbRank": 119,
+    "isIrregular": false,
+    "simplePast": "explained",
+    "otherTranslations": [
+      "объяснить",
+      "пояснять"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">explain</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">explains</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">explained</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">explained</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">explaining</td></tr></tbody></table><p>Содержание объяснения идёт сразу после explain. Адресата присоединяют предлогом to, например explain the problem to me.</p><p><strong lang=\"en\">explain how it works</strong> — объяснить, как это работает.</p><blockquote><p lang=\"en\">The mechanic explained the fault to the driver.</p><p>Механик объяснил водителю, в чём неисправность.</p></blockquote>"
+  },
+  {
+    "en": "increase",
+    "ru": "увеличивать",
+    "bncVerbRank": 120,
+    "isIrregular": false,
+    "simplePast": "increased",
+    "otherTranslations": [
+      "увеличиваться",
+      "повышать",
+      "возрастать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">increase</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">increases</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">increased</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">increased</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">increasing</td></tr></tbody></table><p>Increase by обозначает величину прироста, а increase to — новое итоговое значение. Глагол употребляется и с дополнением, и без него.</p><p><strong lang=\"en\">increase by ten percent</strong> — увеличиться на десять процентов.</p><blockquote><p lang=\"en\">The bakery increased its daily output from sixty loaves to eighty.</p><p>Пекарня увеличила ежедневный выпуск хлеба с шестидесяти буханок до восьмидесяти.</p></blockquote>"
+  },
+  {
+    "en": "cover",
+    "ru": "покрывать",
+    "bncVerbRank": 121,
+    "isIrregular": false,
+    "simplePast": "covered",
+    "otherTranslations": [
+      "накрывать",
+      "охватывать",
+      "покрыть"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">cover</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">covers</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">covered</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">covered</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">covering</td></tr></tbody></table><p>В сочетании cover something with something материал ставится после with. Применительно к курсу или лекции cover означает охватывать темы.</p><p><strong lang=\"en\">cover the costs</strong> — покрыть расходы.</p><blockquote><p lang=\"en\">The fee covers the cost of materials and lunch.</p><p>В стоимость входят материалы и обед.</p></blockquote>"
+  },
+  {
+    "en": "claim",
+    "ru": "утверждать",
+    "bncVerbRank": 124,
+    "isIrregular": false,
+    "simplePast": "claimed",
+    "otherTranslations": [
+      "заявлять",
+      "претендовать на",
+      "требовать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">claim</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">claims</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">claimed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">claimed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">claiming</td></tr></tbody></table><p>Claim that вводит заявление, а claim to do something передаёт слова человека о его собственном действии. Claim a prize означает заявить право на приз или получить его.</p><p><strong lang=\"en\">claim to know the answer</strong> — утверждать, что знаешь ответ.</p><blockquote><p lang=\"en\">The guide claims to know a shorter route across the island.</p><p>Гид утверждает, что знает более короткий путь через остров.</p></blockquote>"
+  },
+  {
+    "en": "support",
+    "ru": "поддерживать",
+    "bncVerbRank": 125,
+    "isIrregular": false,
+    "simplePast": "supported",
+    "otherTranslations": [
+      "поддержать",
+      "содержать",
+      "подкреплять"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">support</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">supports</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">supported</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">supported</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">supporting</td></tr></tbody></table><p>Support принимает прямое дополнение, например человека, команду или предложение. При обсуждении доказательств глагол передаёт значение «подкреплять».</p><p><strong lang=\"en\">support a conclusion</strong> — подкреплять вывод.</p><blockquote><p lang=\"en\">The latest measurements support our original conclusion.</p><p>Последние измерения подтверждают наш первоначальный вывод.</p></blockquote>"
+  },
+  {
+    "en": "form",
+    "ru": "формировать",
+    "bncVerbRank": 127,
+    "isIrregular": false,
+    "simplePast": "formed",
+    "otherTranslations": [
+      "образовывать",
+      "образовываться",
+      "создавать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">form</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">forms</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">formed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">formed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">forming</td></tr></tbody></table><p>Form может обозначать образование чего-либо само по себе или действие людей, объединяющихся в группу. После form a habit часто уточняют действие оборотом of doing something.</p><p><strong lang=\"en\">form a queue</strong> — выстроиться в очередь.</p><blockquote><p lang=\"en\">A small crowd formed outside the theatre.</p><p>Перед театром собралась небольшая толпа.</p></blockquote>"
+  },
+  {
+    "en": "contain",
+    "ru": "содержать",
+    "bncVerbRank": 129,
+    "isIrregular": false,
+    "simplePast": "contained",
+    "otherTranslations": [
+      "содержать в себе",
+      "вмещать",
+      "сдерживать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">contain</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">contains</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">contained</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">contained</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">containing</td></tr></tbody></table><p>Содержимое предмета указывается сразу после contain. Сочетание contain a fire описывает действия по ограничению распространения огня.</p><p><strong lang=\"en\">contain traces of nuts</strong> — содержать следы орехов.</p><blockquote><p lang=\"en\">This sauce contains a small amount of sesame oil.</p><p>В этом соусе содержится немного кунжутного масла.</p></blockquote>"
+  },
+  {
+    "en": "reduce",
+    "ru": "уменьшать",
+    "bncVerbRank": 130,
+    "isIrregular": false,
+    "simplePast": "reduced",
+    "otherTranslations": [
+      "сокращать",
+      "снижать",
+      "уменьшить"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">reduce</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">reduces</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">reduced</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">reduced</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">reducing</td></tr></tbody></table><p>В сочетании reduce something by указывают, на сколько уменьшилась величина. После reduce something to называют итоговую величину.</p><p><strong lang=\"en\">reduce waste</strong> — сокращать количество отходов.</p><blockquote><p lang=\"en\">Reusable cups reduced waste at the festival.</p><p>Многоразовые стаканы помогли сократить количество отходов на фестивале.</p></blockquote>"
+  },
+  {
+    "en": "establish",
+    "ru": "устанавливать",
+    "bncVerbRank": 131,
+    "isIrregular": false,
+    "simplePast": "established",
+    "otherTranslations": [
+      "учреждать",
+      "основывать",
+      "установить"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">establish</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">establishes</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">established</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">established</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">establishing</td></tr></tbody></table><p>Establish a business означает основать предприятие. При расследовании establish whether или establish that вводит факт, который удалось установить.</p><p><strong lang=\"en\">establish the cause</strong> — установить причину.</p><blockquote><p lang=\"en\">The engineers established the cause of the power cut.</p><p>Инженеры установили причину отключения электричества.</p></blockquote>"
+  },
+  {
+    "en": "join",
+    "ru": "присоединяться",
+    "bncVerbRank": 132,
+    "isIrregular": false,
+    "simplePast": "joined",
+    "otherTranslations": [
+      "присоединиться",
+      "вступать в",
+      "соединять"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">join</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">joins</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">joined</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">joined</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">joining</td></tr></tbody></table><p>Название группы идёт сразу после join. В join someone for lunch сначала называют человека, к которому присоединяются за обедом.</p><p><strong lang=\"en\">join a choir</strong> — вступить в хор.</p><blockquote><p lang=\"en\">Nina joined the school choir in September.</p><p>В сентябре Нина вступила в школьный хор.</p></blockquote>"
+  },
+  {
+    "en": "wish",
+    "ru": "желать",
+    "bncVerbRank": 133,
+    "isIrregular": false,
+    "simplePast": "wished",
+    "otherTranslations": [
+      "пожелать",
+      "хотеть"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">wish</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">wishes</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">wished</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">wished</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">wishing</td></tr></tbody></table><p>Wish someone something соединяет адресата и пожелание. В wish I knew форма прошедшего времени передаёт сожаление о положении дел сейчас.</p><p><strong lang=\"en\">wish someone luck</strong> — пожелать кому-либо удачи.</p><blockquote><p lang=\"en\">We wished the climbers luck before they left.</p><p>Перед отъездом альпинистов мы пожелали им удачи.</p></blockquote>"
+  },
+  {
+    "en": "seek",
+    "bncVerbRank": 134,
+    "isIrregular": true,
+    "ru": "искать",
+    "simplePast": "sought",
+    "otherTranslations": [
+      "разыскивать",
+      "стремиться",
+      "добиваться"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">seek</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">seeks</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">sought</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">sought</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">seeking</td></tr></tbody></table><p>Перед объектом поиска предлог обычно не нужен. Конструкция seek to do something выражает стремление сделать что-либо.</p><p><strong lang=\"en\">seek advice</strong> — обратиться за советом.</p><blockquote><p lang=\"en\">We sought advice from a local gardener.</p><p>Мы обратились за советом к местному садоводу.</p></blockquote>"
+  },
+  {
+    "en": "achieve",
+    "ru": "достигать",
+    "bncVerbRank": 135,
+    "isIrregular": false,
+    "simplePast": "achieved",
+    "otherTranslations": [
+      "достичь",
+      "добиваться",
+      "добиться"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">achieve</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">achieves</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">achieved</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">achieved</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">achieving</td></tr></tbody></table><p>Achieve употребляется с целью или результатом как с прямым дополнением. Для личных и командных целей естественно сочетание achieve a goal.</p><p><strong lang=\"en\">achieve a target</strong> — достичь намеченного показателя.</p><blockquote><p lang=\"en\">The team achieved its target a month early.</p><p>Команда достигла намеченного показателя на месяц раньше срока.</p></blockquote>"
+  },
+  {
+    "en": "choose",
+    "bncVerbRank": 136,
+    "isIrregular": true,
+    "ru": "выбирать",
+    "simplePast": "chose",
+    "otherTranslations": [
+      "выбрать",
+      "избирать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">choose</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">chooses</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">chose</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">chosen</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">choosing</td></tr></tbody></table><p>После choose можно поставить инфинитив с to, если речь о решении что-то сделать. Выбор между двумя вариантами передаётся с помощью between.</p><p><strong lang=\"en\">choose between two dates</strong> — выбрать одну из двух дат.</p><blockquote><p lang=\"en\">She chose to take the earlier train.</p><p>Она решила поехать на более раннем поезде.</p></blockquote>"
+  },
+  {
+    "en": "deal",
+    "bncVerbRank": 137,
+    "isIrregular": true,
+    "ru": "иметь дело",
+    "simplePast": "dealt",
+    "otherTranslations": [
+      "справляться",
+      "раздавать",
+      "торговать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">deal</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">deals</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">dealt</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">dealt</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">dealing</td></tr></tbody></table><p>В значении «решать проблему» после deal нужен with. В карточной игре deal the cards означает «раздать карты».</p><p><strong lang=\"en\">deal with a complaint</strong> — разобраться с жалобой.</p><blockquote><p lang=\"en\">Our manager dealt with the complaint that morning.</p><p>Наш руководитель разобрался с жалобой в то же утро.</p></blockquote>"
+  },
+  {
+    "en": "face",
+    "ru": "сталкиваться с",
+    "bncVerbRank": 138,
+    "isIrregular": false,
+    "simplePast": "faced",
+    "otherTranslations": [
+      "столкнуться с",
+      "быть обращённым к",
+      "предстоять"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">face</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">faces</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">faced</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">faced</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">facing</td></tr></tbody></table><p>После face трудность указывается напрямую. В описании местности глагол показывает, куда выходит окно или к чему обращено здание.</p><p><strong lang=\"en\">face a challenge</strong> — столкнуться с трудностью.</p><blockquote><p lang=\"en\">Our kitchen windows face the river.</p><p>Окна нашей кухни выходят на реку.</p></blockquote>"
+  },
+  {
+    "en": "fail",
+    "ru": "терпеть неудачу",
+    "bncVerbRank": 139,
+    "isIrregular": false,
+    "simplePast": "failed",
+    "otherTranslations": [
+      "потерпеть неудачу",
+      "проваливать",
+      "подводить"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">fail</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">fails</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">failed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">failed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">failing</td></tr></tbody></table><p>Fail to do something означает, что действие не было выполнено. Fail an exam значит не сдать экзамен.</p><p><strong lang=\"en\">fail to notice</strong> — не заметить.</p><blockquote><p lang=\"en\">I failed to notice the sign behind the tree.</p><p>Я не заметил знак за деревом.</p></blockquote>"
+  },
+  {
+    "en": "end",
+    "ru": "заканчивать",
+    "bncVerbRank": 141,
+    "isIrregular": false,
+    "simplePast": "ended",
+    "otherTranslations": [
+      "заканчиваться",
+      "завершать",
+      "завершаться"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">end</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">ends</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">ended</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">ended</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">ending</td></tr></tbody></table><p>End with вводит заключительную часть события. В сочетании end up doing something действие после up показывает, чем всё обернулось.</p><p><strong lang=\"en\">end with a question</strong> — закончиться вопросом.</p><blockquote><p lang=\"en\">The workshop ended with a short discussion.</p><p>Семинар закончился небольшим обсуждением.</p></blockquote>"
+  },
+  {
+    "en": "occur",
+    "ru": "происходить",
+    "bncVerbRank": 142,
+    "isIrregular": false,
+    "simplePast": "occurred",
+    "otherTranslations": [
+      "произойти",
+      "случаться",
+      "встречаться"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">occur</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">occurs</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">occurred</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">occurred</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">occurring</td></tr></tbody></table><p>В occurred и occurring удваивается r. Оборот it occurred to me that передаёт мысль, которая пришла человеку в голову.</p><p><strong lang=\"en\">occur naturally</strong> — встречаться в природе.</p><blockquote><p lang=\"en\">This mineral occurs naturally in volcanic rock.</p><p>Этот минерал встречается в природе в вулканических породах.</p></blockquote>"
+  },
+  {
+    "en": "drive",
+    "bncVerbRank": 145,
+    "isIrregular": true,
+    "ru": "водить",
+    "simplePast": "drove",
+    "otherTranslations": [
+      "вести машину",
+      "ехать на машине",
+      "везти"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">drive</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">drives</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">drove</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">driven</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">driving</td></tr></tbody></table><p>Drive someone somewhere означает «отвезти кого-то куда-то». С home предлог направления обычно опускается.</p><p><strong lang=\"en\">drive someone home</strong> — отвезти кого-либо домой.</p><blockquote><p lang=\"en\">My sister drove us home after the concert.</p><p>После концерта сестра отвезла нас домой.</p></blockquote>"
+  },
+  {
+    "en": "represent",
+    "ru": "представлять",
+    "bncVerbRank": 146,
+    "isIrregular": false,
+    "simplePast": "represented",
+    "otherTranslations": [
+      "представлять собой",
+      "обозначать",
+      "олицетворять"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">represent</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">represents</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">represented</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">represented</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">representing</td></tr></tbody></table><p>Represent a group означает действовать от лица группы. В описании карты или диаграммы глагол объясняет смысл условного обозначения.</p><p><strong lang=\"en\">represent a country</strong> — представлять страну.</p><blockquote><p lang=\"en\">Each blue dot represents a public library.</p><p>Каждая синяя точка обозначает публичную библиотеку.</p></blockquote>"
+  },
+  {
+    "en": "rise",
+    "bncVerbRank": 147,
+    "isIrregular": true,
+    "ru": "подниматься",
+    "simplePast": "rose",
+    "otherTranslations": [
+      "вставать",
+      "возрастать",
+      "восходить"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">rise</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">rises</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">rose</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">risen</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">rising</td></tr></tbody></table><p>Rise описывает то, что поднимается само. Если человек поднимает предмет, для этого подходит raise.</p><p><strong lang=\"en\">rise above the clouds</strong> — подняться выше облаков.</p><blockquote><p lang=\"en\">The river rose overnight after the rain.</p><p>После дождя уровень воды в реке за ночь поднялся.</p></blockquote>"
+  },
+  {
+    "en": "discuss",
+    "ru": "обсуждать",
+    "bncVerbRank": 148,
+    "isIrregular": false,
+    "simplePast": "discussed",
+    "otherTranslations": [
+      "обсудить",
+      "рассматривать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">discuss</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">discusses</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">discussed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">discussed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">discussing</td></tr></tbody></table><p>Тема следует сразу за discuss. Собеседника при желании можно добавить после with.</p><p><strong lang=\"en\">discuss the plan with someone</strong> — обсудить с кем-либо план.</p><blockquote><p lang=\"en\">We discussed the new timetable with the bus drivers.</p><p>Мы обсудили новое расписание с водителями автобусов.</p></blockquote>"
+  },
+  {
+    "en": "place",
+    "ru": "помещать",
+    "bncVerbRank": 149,
+    "isIrregular": false,
+    "simplePast": "placed",
+    "otherTranslations": [
+      "класть",
+      "размещать",
+      "положить"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">place</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">places</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">placed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">placed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">placing</td></tr></tbody></table><p>После place обычно называют предмет и его новое положение. В сочетании place an order глагол означает оформить заказ.</p><p><strong lang=\"en\">place an order</strong> — оформить заказ.</p><blockquote><p lang=\"en\">Place the tray on the middle shelf of the oven.</p><p>Поставьте противень на среднюю полку духовки.</p></blockquote>"
+  },
+  {
+    "en": "pick",
+    "ru": "выбирать",
+    "bncVerbRank": 151,
+    "isIrregular": false,
+    "simplePast": "picked",
+    "otherTranslations": [
+      "выбрать",
+      "срывать",
+      "собирать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">pick</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">picks</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">picked</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">picked</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">picking</td></tr></tbody></table><p>Pick может означать выбор предмета или сбор фруктов и ягод. В сочетании pick someone up речь часто идёт о том, чтобы заехать за человеком.</p><p><strong lang=\"en\">pick a colour</strong> — выбрать цвет.</p><blockquote><p lang=\"en\">We picked enough berries for two jars of jam.</p><p>Мы собрали достаточно ягод для двух банок варенья.</p></blockquote>"
+  },
+  {
+    "en": "prove",
+    "bncVerbRank": 152,
+    "isIrregular": true,
+    "ru": "доказывать",
+    "simplePast": "proved",
+    "otherTranslations": [
+      "доказать",
+      "оказаться",
+      "подтверждать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">prove</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">proves</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">proved</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">proved / proven</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">proving</td></tr></tbody></table><p>В Past Simple используется proved. В качестве причастия встречаются proved и proven; после prove that можно назвать доказанный факт.</p><p><strong lang=\"en\">prove a point</strong> — доказать свою правоту.</p><blockquote><p lang=\"en\">The second experiment proved that the result was repeatable.</p><p>Второй опыт доказал, что результат воспроизводим.</p></blockquote>"
+  },
+  {
+    "en": "wear",
+    "bncVerbRank": 153,
+    "isIrregular": true,
+    "ru": "носить",
+    "simplePast": "wore",
+    "otherTranslations": [
+      "носить одежду",
+      "быть одетым",
+      "изнашиваться"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">wear</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">wears</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">wore</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">worn</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">wearing</td></tr></tbody></table><p>Wear обозначает состояние, когда одежда уже на человеке. Для действия «надеть» обычно используют put on.</p><p><strong lang=\"en\">wear glasses</strong> — носить очки.</p><blockquote><p lang=\"en\">He wore a red scarf so we could find him.</p><p>Он был в красном шарфе, чтобы мы могли его найти.</p></blockquote>"
+  },
+  {
+    "en": "argue",
+    "ru": "спорить",
+    "bncVerbRank": 154,
+    "isIrregular": false,
+    "simplePast": "argued",
+    "otherTranslations": [
+      "поспорить",
+      "утверждать",
+      "доказывать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">argue</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">argues</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">argued</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">argued</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">arguing</td></tr></tbody></table><p>Argue with указывает собеседника в споре, а argue about — предмет спора. Argue that вводит тезис, для которого приводятся доводы.</p><p><strong lang=\"en\">argue in favour of something</strong> — приводить доводы в пользу чего-либо.</p><blockquote><p lang=\"en\">The neighbours argued about where to put the new fence.</p><p>Соседи спорили о том, где поставить новый забор.</p></blockquote>"
+  },
+  {
+    "en": "catch",
+    "bncVerbRank": 155,
+    "isIrregular": true,
+    "ru": "ловить",
+    "simplePast": "caught",
+    "otherTranslations": [
+      "поймать",
+      "успевать",
+      "подхватывать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">catch</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">catches</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">caught</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">caught</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">catching</td></tr></tbody></table><p>Catch a train означает «успеть на поезд», а catch a cold — «простудиться». Перед названием транспорта нужен подходящий артикль.</p><p><strong lang=\"en\">catch the last bus</strong> — успеть на последний автобус.</p><blockquote><p lang=\"en\">They caught the last bus with a minute to spare.</p><p>Они успели на последний автобус за минуту до отправления.</p></blockquote>"
+  },
+  {
+    "en": "enjoy",
+    "ru": "получать удовольствие от",
+    "bncVerbRank": 156,
+    "isIrregular": false,
+    "simplePast": "enjoyed",
+    "otherTranslations": [
+      "наслаждаться",
+      "любить",
+      "нравиться"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">enjoy</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">enjoys</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">enjoyed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">enjoyed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">enjoying</td></tr></tbody></table><p>После enjoy можно поставить существительное или форму на -ing. В enjoy yourself местоимение согласуется с человеком, которому желают хорошо провести время.</p><p><strong lang=\"en\">enjoy reading</strong> — любить читать.</p><blockquote><p lang=\"en\">Do you enjoy cooking for a big group?</p><p>Тебе нравится готовить на большую компанию?</p></blockquote>"
+  },
+  {
+    "en": "introduce",
+    "ru": "представлять",
+    "bncVerbRank": 157,
+    "isIrregular": false,
+    "simplePast": "introduced",
+    "otherTranslations": [
+      "знакомить",
+      "вводить",
+      "внедрять"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">introduce</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">introduces</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">introduced</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">introduced</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">introducing</td></tr></tbody></table><p>В introduce someone to someone сначала называют представляемого человека. Introduce a rule означает ввести правило.</p><p><strong lang=\"en\">introduce yourself</strong> — представиться.</p><blockquote><p lang=\"en\">The host introduced me to the other guests.</p><p>Хозяин представил меня остальным гостям.</p></blockquote>"
+  },
+  {
+    "en": "eat",
+    "bncVerbRank": 158,
+    "isIrregular": true,
+    "ru": "есть",
+    "simplePast": "ate",
+    "otherTranslations": [
+      "поесть",
+      "съедать",
+      "кушать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">eat</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">eats</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">ate</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">eaten</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">eating</td></tr></tbody></table><p>Eat out означает «есть вне дома». В Present Perfect после have или has используется eaten.</p><p><strong lang=\"en\">eat out</strong> — есть в кафе или ресторане.</p><blockquote><p lang=\"en\">We ate outside because the evening was warm.</p><p>Был тёплый вечер, поэтому мы поели на улице.</p></blockquote>"
+  },
+  {
+    "en": "enter",
+    "ru": "входить",
+    "bncVerbRank": 159,
+    "isIrregular": false,
+    "simplePast": "entered",
+    "otherTranslations": [
+      "войти",
+      "вводить",
+      "вступать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">enter</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">enters</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">entered</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">entered</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">entering</td></tr></tbody></table><p>Помещение после enter указывается как прямое дополнение. В инструкциях enter также означает ввод данных с клавиатуры.</p><p><strong lang=\"en\">enter a password</strong> — ввести пароль.</p><blockquote><p lang=\"en\">Please enter your booking number in the first box.</p><p>Введите, пожалуйста, номер бронирования в первое поле.</p></blockquote>"
+  },
+  {
+    "en": "present",
+    "ru": "представлять",
+    "bncVerbRank": 160,
+    "isIrregular": false,
+    "simplePast": "presented",
+    "otherTranslations": [
+      "представить",
+      "преподносить",
+      "выступать с"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">present</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">presents</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">presented</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">presented</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">presenting</td></tr></tbody></table><p>У глагола present ударение на втором слоге. Present something to someone означает представить или вручить что-либо человеку.</p><p><strong lang=\"en\">present the findings</strong> — представить результаты.</p><blockquote><p lang=\"en\">The researchers presented their findings to the town council.</p><p>Исследователи представили результаты городскому совету.</p></blockquote>"
+  },
+  {
+    "en": "point",
+    "ru": "указывать",
+    "bncVerbRank": 161,
+    "isIrregular": false,
+    "simplePast": "pointed",
+    "otherTranslations": [
+      "показывать",
+      "указывать на",
+      "направлять"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">point</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">points</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">pointed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">pointed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">pointing</td></tr></tbody></table><p>Point at обычно описывает жест, направленный на предмет. Point out something означает обратить чьё-либо внимание на предмет или факт.</p><p><strong lang=\"en\">point the way</strong> — указать дорогу.</p><blockquote><p lang=\"en\">The librarian pointed at the map on the wall.</p><p>Библиотекарь указал на карту на стене.</p></blockquote>"
+  },
+  {
+    "en": "arrive",
+    "ru": "прибывать",
+    "bncVerbRank": 162,
+    "isIrregular": false,
+    "simplePast": "arrived",
+    "otherTranslations": [
+      "приезжать",
+      "приходить",
+      "прибыть"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">arrive</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">arrives</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">arrived</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">arrived</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">arriving</td></tr></tbody></table><p>Перед городом или страной употребляют arrive in, а перед отдельной точкой, например станцией, — arrive at. В arrive home предлог не нужен.</p><p><strong lang=\"en\">arrive on time</strong> — прибыть вовремя.</p><blockquote><p lang=\"en\">Our train arrived at the station just before noon.</p><p>Наш поезд прибыл на станцию незадолго до полудня.</p></blockquote>"
+  },
+  {
+    "en": "ensure",
+    "ru": "обеспечивать",
+    "bncVerbRank": 163,
+    "isIrregular": false,
+    "simplePast": "ensured",
+    "otherTranslations": [
+      "обеспечить",
+      "гарантировать",
+      "удостовериться"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">ensure</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">ensures</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">ensured</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">ensured</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">ensuring</td></tr></tbody></table><p>За ensure может следовать результат или придаточное с that. В инструкциях ensure that часто означает убедиться, что нужное условие выполнено.</p><p><strong lang=\"en\">ensure safety</strong> — обеспечивать безопасность.</p><blockquote><p lang=\"en\">Please ensure that the gate is closed behind you.</p><p>Пожалуйста, убедитесь, что калитка за вами закрыта.</p></blockquote>"
+  },
+  {
+    "en": "plan",
+    "ru": "планировать",
+    "bncVerbRank": 164,
+    "isIrregular": false,
+    "simplePast": "planned",
+    "otherTranslations": [
+      "запланировать",
+      "намечать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">plan</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">plans</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">planned</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">planned</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">planning</td></tr></tbody></table><p>В planned и planning удваивается n. Конструкция plan to do something обозначает намерение выполнить действие.</p><p><strong lang=\"en\">plan a journey</strong> — спланировать поездку.</p><blockquote><p lang=\"en\">We plan to cross the bridge before sunrise.</p><p>Мы планируем перейти мост до восхода солнца.</p></blockquote>"
+  },
+  {
+    "en": "refer",
+    "ru": "ссылаться",
+    "bncVerbRank": 166,
+    "isIrregular": false,
+    "simplePast": "referred",
+    "otherTranslations": [
+      "ссылаться на",
+      "относиться к",
+      "направлять"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">refer</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">refers</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">referred</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">referred</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">referring</td></tr></tbody></table><p>Refer to указывает на то, о чём говорят или что имеют в виду. В конструкции refer someone to a specialist речь идёт о направлении к специалисту.</p><p><strong lang=\"en\">refer to the manual</strong> — обратиться к руководству.</p><blockquote><p lang=\"en\">The technician referred me to the diagram on page twelve.</p><p>Техник посоветовал мне посмотреть схему на двенадцатой странице.</p></blockquote>"
+  },
+  {
+    "en": "act",
+    "ru": "действовать",
+    "bncVerbRank": 167,
+    "isIrregular": false,
+    "simplePast": "acted",
+    "otherTranslations": [
+      "поступать",
+      "играть роль",
+      "сыграть"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">act</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">acts</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">acted</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">acted</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">acting</td></tr></tbody></table><p>Act as вводит функцию человека или предмета. Act on advice означает последовать совету, а act in a play — играть в пьесе.</p><p><strong lang=\"en\">act as a guide</strong> — выступать в роли проводника.</p><blockquote><p lang=\"en\">A local farmer acted as our guide through the marshes.</p><p>Местный фермер был нашим проводником по болотам.</p></blockquote>"
+  },
+  {
+    "en": "relate",
+    "ru": "относиться к",
+    "bncVerbRank": 168,
+    "isIrregular": false,
+    "simplePast": "related",
+    "otherTranslations": [
+      "связывать",
+      "соотносить",
+      "рассказывать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">relate</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">relates</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">related</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">related</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">relating</td></tr></tbody></table><p>Relate to a subject означает иметь отношение к теме. В сочетании relate one thing to another глагол показывает связь двух вещей.</p><p><strong lang=\"en\">relate to the case</strong> — относиться к делу.</p><blockquote><p lang=\"en\">These notes relate to the first stage of the project.</p><p>Эти заметки относятся к первому этапу проекта.</p></blockquote>"
+  },
+  {
+    "en": "affect",
+    "ru": "влиять на",
+    "bncVerbRank": 169,
+    "isIrregular": false,
+    "simplePast": "affected",
+    "otherTranslations": [
+      "влиять",
+      "затрагивать",
+      "воздействовать на"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">affect</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">affects</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">affected</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">affected</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">affecting</td></tr></tbody></table><p>Объект воздействия указывается сразу после affect. В паре affect и effect слово effect обычно выступает существительным со значением «результат» или «эффект».</p><p><strong lang=\"en\">affect the outcome</strong> — повлиять на результат.</p><blockquote><p lang=\"en\">The temperature affects how quickly the paint dries.</p><p>Температура влияет на то, как быстро высыхает краска.</p></blockquote>"
+  },
+  {
+    "en": "close",
+    "ru": "закрывать",
+    "bncVerbRank": 170,
+    "isIrregular": false,
+    "simplePast": "closed",
+    "otherTranslations": [
+      "закрыть",
+      "закрываться",
+      "закрыться"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">close</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">closes</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">closed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">closed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">closing</td></tr></tbody></table><p>У глагола close конечный звук звонкий, /z/. Close at six указывает время, когда заведение закрывается.</p><p><strong lang=\"en\">close the lid</strong> — закрыть крышку.</p><blockquote><p lang=\"en\">The museum closes an hour later on Fridays.</p><p>По пятницам музей закрывается на час позже.</p></blockquote>"
+  },
+  {
+    "en": "manage",
+    "ru": "справляться",
+    "bncVerbRank": 171,
+    "isIrregular": false,
+    "simplePast": "managed",
+    "otherTranslations": [
+      "управлять",
+      "руководить",
+      "суметь"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">manage</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">manages</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">managed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">managed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">managing</td></tr></tbody></table><p>Manage to do something указывает, что действие удалось выполнить, часто несмотря на трудности. Manage a team означает руководить командой.</p><p><strong lang=\"en\">manage to finish</strong> — суметь закончить.</p><blockquote><p lang=\"en\">We managed to repair the boat before the tide came in.</p><p>Нам удалось починить лодку до прилива.</p></blockquote>"
+  },
+  {
+    "en": "identify",
+    "ru": "опознавать",
+    "bncVerbRank": 172,
+    "isIrregular": false,
+    "simplePast": "identified",
+    "otherTranslations": [
+      "определять",
+      "выявлять",
+      "идентифицировать"
+    ],
+    "addInfo": "<table><caption>Формы правильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">identify</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">identifies</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">identified</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">identified</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">identifying</td></tr></tbody></table><p>Identify someone by something означает опознать человека по определённому признаку. В identify the cause глагол передаёт значение «установить причину».</p><p><strong lang=\"en\">identify a species</strong> — определить вид.</p><blockquote><p lang=\"en\">The ranger identified the bird by its call.</p><p>Егерь определил птицу по её крику.</p></blockquote>"
+  },
+  {
+    "en": "forget",
+    "bncVerbRank": 178,
+    "isIrregular": true,
+    "ru": "забывать",
+    "simplePast": "forgot",
+    "otherTranslations": [
+      "забыть"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">forget</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">forgets</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">forgot</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">forgotten</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">forgetting</td></tr></tbody></table><p>Forget to do something означает забыть сделать что-то. Forget doing something — забыть, что уже делал это.</p><p><strong lang=\"en\">forget to lock the door</strong> — забыть запереть дверь.</p><blockquote><p lang=\"en\">I forgot to bring my notebook to class.</p><p>Я забыл взять тетрадь на занятие.</p></blockquote>"
+  },
+  {
+    "en": "throw",
+    "bncVerbRank": 198,
+    "isIrregular": true,
+    "ru": "бросать",
+    "simplePast": "threw",
+    "otherTranslations": [
+      "бросить",
+      "кидать",
+      "выбрасывать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">throw</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">throws</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">threw</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">thrown</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">throwing</td></tr></tbody></table><p>Throw something to someone обычно означает, что получатель должен поймать предмет. Throw away означает «выбросить».</p><p><strong lang=\"en\">throw a ball to a friend</strong> — бросить мяч другу.</p><blockquote><p lang=\"en\">Lena threw the ball to her brother.</p><p>Лена бросила мяч брату.</p></blockquote>"
+  },
+  {
+    "en": "fight",
+    "bncVerbRank": 211,
+    "isIrregular": true,
+    "ru": "бороться",
+    "simplePast": "fought",
+    "otherTranslations": [
+      "сражаться",
+      "драться",
+      "отстаивать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">fight</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">fights</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">fought</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">fought</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">fighting</td></tr></tbody></table><p>Fight for вводит то, что человек защищает или хочет получить. Fight against вводит то, чему он противостоит.</p><p><strong lang=\"en\">fight for equal rights</strong> — бороться за равные права.</p><blockquote><p lang=\"en\">The residents fought to keep their library open.</p><p>Жители боролись за то, чтобы их библиотека продолжала работать.</p></blockquote>"
+  },
+  {
+    "en": "hit",
+    "bncVerbRank": 216,
+    "isIrregular": true,
+    "ru": "ударять",
+    "simplePast": "hit",
+    "otherTranslations": [
+      "ударить",
+      "попадать",
+      "достигать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">hit</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">hits</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">hit</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">hit</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">hitting</td></tr></tbody></table><p>Все три основные формы пишутся одинаково. В форме hitting удваивается t; сочетание hit a target употребляют и для достижения показателя.</p><p><strong lang=\"en\">hit a target</strong> — попасть в цель.</p><blockquote><p lang=\"en\">The ball hit the post and rolled away.</p><p>Мяч ударился о стойку и откатился.</p></blockquote>"
+  },
+  {
+    "en": "teach",
+    "bncVerbRank": 221,
+    "isIrregular": true,
+    "ru": "преподавать",
+    "simplePast": "taught",
+    "otherTranslations": [
+      "учить",
+      "обучать",
+      "научить"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">teach</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">teaches</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">taught</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">taught</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">teaching</td></tr></tbody></table><p>Teach someone to do something означает «научить кого-то что-то делать». Ученик учится с помощью learn, преподаватель учит с помощью teach.</p><p><strong lang=\"en\">teach someone to swim</strong> — научить кого-либо плавать.</p><blockquote><p lang=\"en\">My grandfather taught me to read a map.</p><p>Дедушка научил меня читать карту.</p></blockquote>"
+  },
+  {
+    "en": "lay",
+    "bncVerbRank": 222,
+    "isIrregular": true,
+    "ru": "класть",
+    "simplePast": "laid",
+    "otherTranslations": [
+      "положить",
+      "укладывать",
+      "накрывать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">lay</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">lays</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">laid</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">laid</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">laying</td></tr></tbody></table><p>У lay обычно есть прямое дополнение: кладут что-то. Форма laid пишется с ai; lay также совпадает по написанию с прошедшей формой глагола lie «лежать».</p><p><strong lang=\"en\">lay the table</strong> — накрыть на стол.</p><blockquote><p lang=\"en\">She laid the clean towels on the bed.</p><p>Она положила чистые полотенца на кровать.</p></blockquote>"
+  },
+  {
+    "en": "cost",
+    "bncVerbRank": 231,
+    "isIrregular": true,
+    "ru": "стоить",
+    "simplePast": "cost",
+    "otherTranslations": [
+      "обходиться",
+      "обойтись"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">cost</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">costs</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">cost</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">cost</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">costing</td></tr></tbody></table><p>В значении «иметь цену» формы V1, V2 и V3 совпадают. Cost someone an hour означает, что что-то отняло у человека час.</p><p><strong lang=\"en\">cost a fortune</strong> — стоить целое состояние.</p><blockquote><p lang=\"en\">The return ticket cost less than we expected.</p><p>Обратный билет стоил меньше, чем мы ожидали.</p></blockquote>"
+  },
+  {
+    "en": "arise",
+    "bncVerbRank": 237,
+    "isIrregular": true,
+    "ru": "возникать",
+    "simplePast": "arose",
+    "otherTranslations": [
+      "возникнуть",
+      "появляться",
+      "проистекать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">arise</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">arises</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">arose</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">arisen</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">arising</td></tr></tbody></table><p>У arise подлежащим часто бывает вопрос, проблема или возможность. Arise from указывает на источник проблемы.</p><p><strong lang=\"en\">arise from a misunderstanding</strong> — возникнуть из-за недоразумения.</p><blockquote><p lang=\"en\">A question arose during the final discussion.</p><p>Во время заключительного обсуждения возник вопрос.</p></blockquote>"
+  },
+  {
+    "en": "fit",
+    "bncVerbRank": 240,
+    "isIrregular": true,
+    "ru": "подходить по размеру",
+    "simplePast": "fitted",
+    "otherPastForms": [
+      "fit"
+    ],
+    "otherTranslations": [
+      "подходить",
+      "помещаться",
+      "быть впору"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">fit</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">fits</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">fitted / fit</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">fitted / fit</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">fitting</td></tr></tbody></table><p>Fitted обычно употребляется в британском английском. В американском в значении «быть впору» встречается и fit; fits me означает «мне как раз».</p><p><strong lang=\"en\">fit into a bag</strong> — поместиться в сумку.</p><blockquote><p lang=\"en\">The smaller jacket fitted me perfectly.</p><p>Куртка меньшего размера подошла мне идеально.</p></blockquote>"
+  },
+  {
+    "en": "bear",
+    "bncVerbRank": 244,
+    "isIrregular": true,
+    "ru": "переносить",
+    "simplePast": "bore",
+    "otherTranslations": [
+      "выносить",
+      "нести",
+      "выдерживать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">bear</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">bears</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">bore</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">borne</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">bearing</td></tr></tbody></table><p>В значениях «нести» и «переносить» используется причастие borne. Форма born встречается, в частности, в be born — «родиться».</p><p><strong lang=\"en\">bear the weight</strong> — выдерживать вес.</p><blockquote><p lang=\"en\">The wooden shelf bore the weight of all the books.</p><p>Деревянная полка выдержала вес всех книг.</p></blockquote>"
+  },
+  {
+    "en": "shake",
+    "bncVerbRank": 245,
+    "isIrregular": true,
+    "ru": "трясти",
+    "simplePast": "shook",
+    "otherTranslations": [
+      "встряхивать",
+      "трястись",
+      "пожимать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">shake</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">shakes</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">shook</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">shaken</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">shaking</td></tr></tbody></table><p>Shake hands with someone означает «пожать кому-то руку». Для жеста несогласия употребляют shake your head.</p><p><strong lang=\"en\">shake hands</strong> — пожать друг другу руки.</p><blockquote><p lang=\"en\">The two musicians shook hands after the rehearsal.</p><p>После репетиции музыканты пожали друг другу руки.</p></blockquote>"
+  },
+  {
+    "en": "hang",
+    "bncVerbRank": 246,
+    "isIrregular": true,
+    "ru": "висеть",
+    "simplePast": "hung",
+    "otherTranslations": [
+      "вешать",
+      "повесить",
+      "развешивать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">hang</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">hangs</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">hung</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">hung</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">hanging</td></tr></tbody></table><p>В значениях «висеть» и «повесить предмет» формы V2 и V3 — hung. Специальное значение «казнить через повешение» имеет форму hanged.</p><p><strong lang=\"en\">hang a picture</strong> — повесить картину.</p><blockquote><p lang=\"en\">We hung a picture above the desk.</p><p>Мы повесили картину над письменным столом.</p></blockquote>"
+  },
+  {
+    "en": "fly",
+    "bncVerbRank": 249,
+    "isIrregular": true,
+    "ru": "летать",
+    "simplePast": "flew",
+    "otherTranslations": [
+      "лететь",
+      "улетать",
+      "пилотировать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">fly</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">flies</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">flew</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">flown</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">flying</td></tr></tbody></table><p>Направление обычно вводится предлогом to. Перед home предлог не нужен: fly home означает «полететь домой».</p><p><strong lang=\"en\">fly abroad</strong> — лететь за границу.</p><blockquote><p lang=\"en\">They flew home a day earlier than planned.</p><p>Они прилетели домой на день раньше, чем планировали.</p></blockquote>"
+  },
+  {
+    "en": "beat",
+    "bncVerbRank": 261,
+    "isIrregular": true,
+    "ru": "побеждать",
+    "simplePast": "beat",
+    "otherTranslations": [
+      "обыгрывать",
+      "побить",
+      "бить",
+      "взбивать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">beat</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">beats</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">beat</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">beaten</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">beating</td></tr></tbody></table><p>Beat обычно называет соперника, которого обыграли. Название соревнования, в котором одержали победу, ставят после win.</p><p><strong lang=\"en\">beat a team</strong> — обыграть команду.</p><blockquote><p lang=\"en\">Our team beat the champions by one point.</p><p>Наша команда обыграла чемпионов с перевесом в одно очко.</p></blockquote>"
+  },
+  {
+    "en": "shoot",
+    "bncVerbRank": 277,
+    "isIrregular": true,
+    "ru": "стрелять",
+    "simplePast": "shot",
+    "otherTranslations": [
+      "снимать",
+      "фотографировать",
+      "бросать мяч"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">shoot</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">shoots</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">shot</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">shot</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">shooting</td></tr></tbody></table><p>В кино shoot a scene означает «снимать сцену». В спорте shoot употребляют, когда игрок бьёт по воротам или бросает мяч в кольцо.</p><p><strong lang=\"en\">shoot a film</strong> — снять фильм.</p><blockquote><p lang=\"en\">They shot the final scene on a quiet beach.</p><p>Они сняли последнюю сцену на тихом пляже.</p></blockquote>"
+  },
+  {
+    "en": "drink",
+    "bncVerbRank": 283,
+    "isIrregular": true,
+    "ru": "пить",
+    "simplePast": "drank",
+    "otherTranslations": [
+      "выпить",
+      "выпивать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">drink</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">drinks</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">drank</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">drunk</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">drinking</td></tr></tbody></table><p>Drank — прошедшее время, а drunk используют после have или had. A drink в роли существительного означает «напиток».</p><p><strong lang=\"en\">drink from a glass</strong> — пить из стакана.</p><blockquote><p lang=\"en\">We drank cold water after the long walk.</p><p>После долгой прогулки мы выпили холодной воды.</p></blockquote>"
+  },
+  {
+    "en": "strike",
+    "bncVerbRank": 284,
+    "isIrregular": true,
+    "ru": "ударять",
+    "simplePast": "struck",
+    "otherTranslations": [
+      "ударить",
+      "бить",
+      "бастовать",
+      "поражать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">strike</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">strikes</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">struck</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">struck</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">striking</td></tr></tbody></table><p>О часах strike означает «пробить». Для удара обычная форма причастия — struck; отдельная форма stricken встречается при описании людей, поражённых болезнью или бедствием.</p><p><strong lang=\"en\">strike midnight</strong> — пробить полночь.</p><blockquote><p lang=\"en\">The clock struck twelve as we crossed the square.</p><p>Часы пробили двенадцать, когда мы переходили площадь.</p></blockquote>"
+  },
+  {
+    "en": "ring",
+    "bncVerbRank": 286,
+    "isIrregular": true,
+    "ru": "звонить",
+    "simplePast": "rang",
+    "otherTranslations": [
+      "позвонить",
+      "звенеть",
+      "зазвонить"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">ring</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">rings</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">rang</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">rung</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">ringing</td></tr></tbody></table><p>The phone rings означает «телефон звонит». В британском английском ring someone — это «позвонить кому-либо», без предлога перед именем.</p><p><strong lang=\"en\">ring the doorbell</strong> — позвонить в дверь.</p><blockquote><p lang=\"en\">Someone rang the doorbell during dinner.</p><p>Кто-то позвонил в дверь во время ужина.</p></blockquote>"
+  },
+  {
+    "en": "sleep",
+    "bncVerbRank": 302,
+    "isIrregular": true,
+    "ru": "спать",
+    "simplePast": "slept",
+    "otherTranslations": [
+      "поспать",
+      "проспать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">sleep</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">sleeps</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">slept</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">slept</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">sleeping</td></tr></tbody></table><p>Sleep описывает состояние сна, а fall asleep — момент засыпания. Sleep for two hours указывает продолжительность.</p><p><strong lang=\"en\">sleep through the night</strong> — проспать всю ночь.</p><blockquote><p lang=\"en\">The baby slept through the night for the first time.</p><p>Малыш впервые проспал всю ночь.</p></blockquote>"
+  },
+  {
+    "en": "feed",
+    "bncVerbRank": 310,
+    "isIrregular": true,
+    "ru": "кормить",
+    "simplePast": "fed",
+    "otherTranslations": [
+      "накормить",
+      "питать",
+      "подавать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">feed</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">feeds</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">fed</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">fed</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">feeding</td></tr></tbody></table><p>Feed someone something называет сначала того, кого кормят, затем корм. Возможен и порядок feed something to someone.</p><p><strong lang=\"en\">feed a pet</strong> — покормить питомца.</p><blockquote><p lang=\"en\">Mila fed the rabbit a few fresh leaves.</p><p>Мила дала кролику несколько свежих листьев.</p></blockquote>"
+  },
+  {
+    "en": "hide",
+    "bncVerbRank": 323,
+    "isIrregular": true,
+    "ru": "прятать",
+    "simplePast": "hid",
+    "otherTranslations": [
+      "спрятать",
+      "прятаться",
+      "скрывать",
+      "скрываться"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">hide</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">hides</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">hid</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">hidden</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">hiding</td></tr></tbody></table><p>Hide something from someone — «скрыть что-то от кого-то». Без прямого дополнения глагол может означать «прятаться».</p><p><strong lang=\"en\">hide behind a tree</strong> — спрятаться за деревом.</p><blockquote><p lang=\"en\">The children hid the birthday card in a drawer.</p><p>Дети спрятали открытку ко дню рождения в ящике.</p></blockquote>"
+  },
+  {
+    "en": "sing",
+    "bncVerbRank": 331,
+    "isIrregular": true,
+    "ru": "петь",
+    "simplePast": "sang",
+    "otherTranslations": [
+      "спеть",
+      "напевать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">sing</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">sings</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">sang</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">sung</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">singing</td></tr></tbody></table><p>Sing along with означает «подпевать». Для исполненного произведения после sing можно поставить название песни или слово song.</p><p><strong lang=\"en\">sing in a choir</strong> — петь в хоре.</p><blockquote><p lang=\"en\">The whole audience sang along with the chorus.</p><p>Весь зал подпевал во время припева.</p></blockquote>"
+  },
+  {
+    "en": "stick",
+    "bncVerbRank": 340,
+    "isIrregular": true,
+    "ru": "приклеивать",
+    "simplePast": "stuck",
+    "otherTranslations": [
+      "приклеить",
+      "прилипать",
+      "застревать",
+      "придерживаться"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">stick</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">sticks</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">stuck</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">stuck</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">sticking</td></tr></tbody></table><p>Stick a note on the door означает «прикрепить записку к двери». Stick to a plan употребляют в переносном значении «придерживаться плана».</p><p><strong lang=\"en\">stick to a plan</strong> — придерживаться плана.</p><blockquote><p lang=\"en\">He stuck a reminder on the fridge.</p><p>Он прикрепил записку с напоминанием к холодильнику.</p></blockquote>"
+  },
+  {
+    "en": "undertake",
+    "bncVerbRank": 346,
+    "isIrregular": true,
+    "ru": "браться за",
+    "simplePast": "undertook",
+    "otherTranslations": [
+      "взяться за",
+      "предпринимать",
+      "осуществлять",
+      "обязываться"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">undertake</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">undertakes</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">undertook</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">undertaken</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">undertaking</td></tr></tbody></table><p>Undertake a task означает «взяться за задачу». Конструкция undertake to do something выражает обязательство что-то сделать.</p><p><strong lang=\"en\">undertake a study</strong> — провести исследование.</p><blockquote><p lang=\"en\">The museum undertook to restore the old clock.</p><p>Музей обязался отреставрировать старые часы.</p></blockquote>"
+  },
+  {
+    "en": "spread",
+    "bncVerbRank": 348,
+    "isIrregular": true,
+    "ru": "распространять",
+    "simplePast": "spread",
+    "otherTranslations": [
+      "распространяться",
+      "распространить",
+      "расстилать",
+      "намазывать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">spread</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">spreads</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">spread</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">spread</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">spreading</td></tr></tbody></table><p>У spread одинаковые основные формы. Spread the news — «распространить новость», а the news spread — «новость разошлась».</p><p><strong lang=\"en\">spread butter on toast</strong> — намазать масло на тост.</p><blockquote><p lang=\"en\">News of the concert spread across the town.</p><p>Новость о концерте разошлась по всему городу.</p></blockquote>"
+  },
+  {
+    "en": "burn",
+    "bncVerbRank": 386,
+    "isIrregular": true,
+    "ru": "гореть",
+    "simplePast": "burned",
+    "otherPastForms": [
+      "burnt"
+    ],
+    "otherTranslations": [
+      "жечь",
+      "сжигать",
+      "обжигать",
+      "подгорать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">burn</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">burns</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">burned / burnt</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">burned / burnt</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">burning</td></tr></tbody></table><p>В британском английском в прошедшем времени употребляют burned и burnt. В американском чаще встречается burned, а burnt также употребляется как прилагательное.</p><p><strong lang=\"en\">burn a candle</strong> — жечь свечу.</p><blockquote><p lang=\"en\">The toast burnt while I was making tea.</p><p>Тост подгорел, пока я заваривал чай.</p></blockquote>"
+  },
+  {
+    "en": "ride",
+    "bncVerbRank": 389,
+    "isIrregular": true,
+    "ru": "ехать верхом",
+    "simplePast": "rode",
+    "otherTranslations": [
+      "ездить верхом",
+      "ездить",
+      "кататься",
+      "ехать на велосипеде"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">ride</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">rides</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">rode</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">ridden</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">riding</td></tr></tbody></table><p>Для велосипеда употребляют ride a bike. Ride также описывает езду верхом; водитель автомобиля обычно говорит drive a car.</p><p><strong lang=\"en\">ride a bicycle</strong> — ездить на велосипеде.</p><blockquote><p lang=\"en\">We rode our bikes along the river.</p><p>Мы ехали на велосипедах вдоль реки.</p></blockquote>"
+  },
+  {
+    "en": "shut",
+    "bncVerbRank": 395,
+    "isIrregular": true,
+    "ru": "закрывать",
+    "simplePast": "shut",
+    "otherTranslations": [
+      "закрыть",
+      "закрываться",
+      "захлопывать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">shut</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">shuts</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">shut</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">shut</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">shutting</td></tr></tbody></table><p>Форма shut совпадает в V1, V2 и V3, а в shutting удваивается t. Shut down может означать «выключить устройство» или «прекратить работу».</p><p><strong lang=\"en\">shut the gate</strong> — закрыть ворота.</p><blockquote><p lang=\"en\">She shut the gate behind her.</p><p>Она закрыла за собой ворота.</p></blockquote>"
+  },
+  {
+    "en": "blow",
+    "bncVerbRank": 400,
+    "isIrregular": true,
+    "ru": "дуть",
+    "simplePast": "blew",
+    "otherTranslations": [
+      "подуть",
+      "сдувать",
+      "выдувать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">blow</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">blows</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">blew</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">blown</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">blowing</td></tr></tbody></table><p>The wind blows — «дует ветер». Частица out в сочетании blow out a candle показывает результат действия: пламя погасло.</p><p><strong lang=\"en\">blow out a candle</strong> — задуть свечу.</p><blockquote><p lang=\"en\">A sudden gust blew the papers off the desk.</p><p>Внезапный порыв ветра сдул бумаги со стола.</p></blockquote>"
+  },
+  {
+    "en": "lean",
+    "bncVerbRank": 406,
+    "isIrregular": true,
+    "ru": "наклоняться",
+    "simplePast": "leaned",
+    "otherPastForms": [
+      "leant"
+    ],
+    "otherTranslations": [
+      "наклониться",
+      "облокачиваться",
+      "прислоняться",
+      "опираться"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">lean</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">leans</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">leaned / leant</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">leaned / leant</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">leaning</td></tr></tbody></table><p>Leant часто встречается в британском английском. Lean against означает «прислониться к поверхности», а lean on может означать «опираться на что-то».</p><p><strong lang=\"en\">lean against the wall</strong> — прислониться к стене.</p><blockquote><p lang=\"en\">Tom leant his bicycle against the fence.</p><p>Том прислонил велосипед к забору.</p></blockquote>"
+  },
+  {
+    "en": "bind",
+    "bncVerbRank": 417,
+    "isIrregular": true,
+    "ru": "связывать",
+    "simplePast": "bound",
+    "otherTranslations": [
+      "связать",
+      "перевязывать",
+      "скреплять",
+      "обязывать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">bind</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">binds</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">bound</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">bound</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">binding</td></tr></tbody></table><p>Bind documents together означает «скрепить документы». Выражение be bound by an agreement говорит об обязательстве соблюдать соглашение.</p><p><strong lang=\"en\">bind the pages together</strong> — скрепить страницы.</p><blockquote><p lang=\"en\">The bookbinder bound the pages with linen thread.</p><p>Переплётчик сшил страницы льняной нитью.</p></blockquote>"
+  },
+  {
+    "en": "steal",
+    "bncVerbRank": 418,
+    "isIrregular": true,
+    "ru": "красть",
+    "simplePast": "stole",
+    "otherTranslations": [
+      "украсть",
+      "воровать",
+      "похищать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">steal</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">steals</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">stole</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">stolen</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">stealing</td></tr></tbody></table><p>В конструкции steal something from someone перед from называют украденный предмет, а после него — владельца.</p><p><strong lang=\"en\">steal someone's idea</strong> — украсть чужую идею.</p><blockquote><p lang=\"en\">Someone stole my bicycle from outside the station.</p><p>Кто-то украл мой велосипед у вокзала.</p></blockquote>"
+  },
+  {
+    "en": "withdraw",
+    "bncVerbRank": 421,
+    "isIrregular": true,
+    "ru": "отзывать",
+    "simplePast": "withdrew",
+    "otherTranslations": [
+      "отозвать",
+      "снимать",
+      "забирать",
+      "отступать",
+      "выходить"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">withdraw</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">withdraws</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">withdrew</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">withdrawn</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">withdrawing</td></tr></tbody></table><p>Withdraw money from an account — «снять деньги со счёта». Если кто-то выходит из соревнования или проекта, после withdraw ставят from.</p><p><strong lang=\"en\">withdraw an application</strong> — отозвать заявление.</p><blockquote><p lang=\"en\">She withdrew her application before the interview.</p><p>Она отозвала заявление до собеседования.</p></blockquote>"
+  },
+  {
+    "en": "hurt",
+    "bncVerbRank": 424,
+    "isIrregular": true,
+    "ru": "причинять боль",
+    "simplePast": "hurt",
+    "otherTranslations": [
+      "болеть",
+      "поранить",
+      "повредить",
+      "обижать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">hurt</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">hurts</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">hurt</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">hurt</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">hurting</td></tr></tbody></table><p>My knee hurts означает «у меня болит колено». В конструкции hurt someone речь может идти и о физической боли, и об обиде.</p><p><strong lang=\"en\">hurt someone's feelings</strong> — задеть чьи-либо чувства.</p><blockquote><p lang=\"en\">My feet hurt after the long hike.</p><p>После долгого похода у меня болели ноги.</p></blockquote>"
+  },
+  {
+    "en": "wake",
+    "bncVerbRank": 472,
+    "isIrregular": true,
+    "ru": "просыпаться",
+    "simplePast": "woke",
+    "otherPastForms": [
+      "waked"
+    ],
+    "otherTranslations": [
+      "проснуться",
+      "будить",
+      "разбудить"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">wake</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">wakes</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">woke / waked</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">woken / waked</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">waking</td></tr></tbody></table><p>В живой речи часто используют wake up. Для значения «разбудить его» местоимение ставится между глаголом и частицей: wake him up. Наиболее обычные формы — woke и woken.</p><p><strong lang=\"en\">wake up early</strong> — проснуться рано.</p><blockquote><p lang=\"en\">The sound of rain woke me before dawn.</p><p>Шум дождя разбудил меня до рассвета.</p></blockquote>"
+  },
+  {
+    "en": "cast",
+    "bncVerbRank": 503,
+    "isIrregular": true,
+    "ru": "бросать",
+    "simplePast": "cast",
+    "otherTranslations": [
+      "бросить",
+      "отбрасывать",
+      "выбирать на роль"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">cast</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">casts</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">cast</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">cast</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">casting</td></tr></tbody></table><p>Cast a shadow означает «отбрасывать тень». В театре и кино cast someone as вводит роль, на которую выбрали актёра.</p><p><strong lang=\"en\">cast a shadow</strong> — отбрасывать тень.</p><blockquote><p lang=\"en\">The tree cast a long shadow across the path.</p><p>Дерево отбрасывало длинную тень поперёк дорожки.</p></blockquote>"
+  },
+  {
+    "en": "light",
+    "bncVerbRank": 510,
+    "isIrregular": true,
+    "ru": "зажигать",
+    "simplePast": "lit",
+    "otherPastForms": [
+      "lighted"
+    ],
+    "otherTranslations": [
+      "зажечь",
+      "освещать",
+      "осветить"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">light</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">lights</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">lit / lighted</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">lit / lighted</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">lighting</td></tr></tbody></table><p>У глагола два варианта прошедших форм: lit и lighted. Фраза light up может означать «осветить» или «засветиться».</p><p><strong lang=\"en\">light a candle</strong> — зажечь свечу.</p><blockquote><p lang=\"en\">She lit a candle when the power went out.</p><p>Когда отключили электричество, она зажгла свечу.</p></blockquote>"
+  },
+  {
+    "en": "bend",
+    "bncVerbRank": 515,
+    "isIrregular": true,
+    "ru": "сгибать",
+    "simplePast": "bent",
+    "otherTranslations": [
+      "согнуть",
+      "гнуть",
+      "сгибаться",
+      "наклоняться"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">bend</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">bends</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">bent</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">bent</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">bending</td></tr></tbody></table><p>Bend your knees — «согнуть колени». Чтобы описать движение к предмету на полу, употребляют bend down.</p><p><strong lang=\"en\">bend down</strong> — наклониться.</p><blockquote><p lang=\"en\">He bent down to pick up the coin.</p><p>Он наклонился, чтобы поднять монету.</p></blockquote>"
+  },
+  {
+    "en": "swing",
+    "bncVerbRank": 524,
+    "isIrregular": true,
+    "ru": "качаться",
+    "simplePast": "swung",
+    "otherTranslations": [
+      "качать",
+      "раскачивать",
+      "раскачиваться",
+      "размахивать"
+    ],
+    "addInfo": "<table><caption>Формы неправильного глагола</caption><tbody><tr><th scope=\"row\">Начальная форма</th><td lang=\"en\">swing</td></tr><tr><th scope=\"row\">Present Simple (he, she, it)</th><td lang=\"en\">swings</td></tr><tr><th scope=\"row\">Past Simple</th><td lang=\"en\">swung</td></tr><tr><th scope=\"row\">Past Participle</th><td lang=\"en\">swung</td></tr><tr><th scope=\"row\">Форма на -ing</th><td lang=\"en\">swinging</td></tr></tbody></table><p>Swing from side to side описывает движение из стороны в сторону. Swing open употребляют о двери, которая распахнулась.</p><p><strong lang=\"en\">swing back and forth</strong> — качаться вперёд и назад.</p><blockquote><p lang=\"en\">The garden gate swung open in the wind.</p><p>Садовая калитка распахнулась от ветра.</p></blockquote>"
   }
 ]

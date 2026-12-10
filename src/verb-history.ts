@@ -13,6 +13,13 @@ type HistoryChange =
 
 const storageKey = 'tenses-quiz.verb-history.v1';
 const knownVerbs = new Set(VERBS_SHUFFLED.map(verb => verb.en));
+const versionOneVerbs = `
+  be have do say go get make know think take see come want look use find give tell work call
+  try ask need feel become leave put mean keep let begin seem help talk turn start show hear play run
+  move like live believe hold bring happen write provide sit stand lose pay meet include continue set learn change lead
+  understand watch follow stop create speak read allow add spend grow open walk win offer remember love consider appear buy
+  wait serve die send expect build stay fall cut reach kill remain suggest raise pass sell require report decide pull
+`.trim().split(/\s+/);
 const errorFields: ErrorField[] = ['translate', 'simplePast', 'usageInSentence'];
 const emptyHistory: VerbHistory = Object.fromEntries(
   VERBS_SHUFFLED.map(({ en }) => [en, { completions: 0, errors: { translate: 0, simplePast: 0, usageInSentence: 0 } }]),
@@ -28,15 +35,16 @@ function isCounter(value: unknown): value is number {
 
 function parseHistory(text: string): VerbHistory {
   const file: unknown = JSON.parse(text);
-  if (!isObject(file) || file.version !== 1 || !isObject(file.verbs)) {
-    throw new Error('Нужен JSON-файл статистики тренажёра версии 1.');
+  if (!isObject(file) || (file.version !== 1 && file.version !== 2) || !isObject(file.verbs)) {
+    throw new Error('Нужен JSON-файл статистики тренажёра версии 1 или 2.');
   }
   const records = file.verbs;
-  if (Object.keys(records).length !== knownVerbs.size) {
-    throw new Error('Файл должен содержать данные по всем глаголам словаря.');
+  const expectedVerbs = file.version === 1 ? versionOneVerbs : [...knownVerbs];
+  if (Object.keys(records).length !== expectedVerbs.length) {
+    throw new Error('В файле должен быть полный набор глаголов для его версии.');
   }
-  const history: VerbHistory = {};
-  for (const verb of knownVerbs) {
+  const history = { ...emptyHistory };
+  for (const verb of expectedVerbs) {
     const record = records[verb];
     if (!isObject(record) || !isCounter(record.completions) || !isObject(record.errors)) {
       throw new Error(`Некорректная статистика для «${verb}».`);
@@ -51,7 +59,7 @@ function parseHistory(text: string): VerbHistory {
 }
 
 export function serializeVerbHistory(history: VerbHistory, pretty = false): string {
-  return JSON.stringify({ version: 1, verbs: history }, null, pretty ? 2 : undefined);
+  return JSON.stringify({ version: 2, verbs: history }, null, pretty ? 2 : undefined);
 }
 
 function readStorage(): VerbHistory {

@@ -5,12 +5,13 @@ import { quizMapNumberToPronoun } from './quiz-map-number-to-pronoun';
 import { quizMapNumberToFuncTenseValidation } from './quiz-map-number-to-func-tense-validation';
 import { utilsShuffle } from './utils-shuffle';
 import { $verbHistory, verbCompleted, verbMistakesRecorded } from './verb-history';
-import { VERBS_SHUFFLED } from './verbs_shuffled';
+import { verbsByType, type VerbFilter } from './verbs_shuffled';
 
 export type QuizSettings = {
+  verbType: VerbFilter;
   verbCount: number;
   sentencesPerVerb: number;
-  leastPracticed: boolean;
+  selection: 'popular' | 'leastPracticed';
 };
 
 type Cell = { tenseIndex: number; pronoun: string };
@@ -108,18 +109,19 @@ export const $quiz = createStore<Quiz>(newQuiz([]));
 sample({
   clock: quizStarted,
   source: { quiz: $quiz, history: $verbHistory },
-  filter: ({ quiz }, { verbCount, sentencesPerVerb }) =>
+  filter: ({ quiz }, { verbType, verbCount, sentencesPerVerb }) =>
     quiz.phase === 'setup' && Number.isInteger(verbCount) && verbCount >= 1 &&
-    verbCount <= VERBS_SHUFFLED.length && Number.isInteger(sentencesPerVerb) &&
+    verbCount <= verbsByType[verbType].length && Number.isInteger(sentencesPerVerb) &&
     sentencesPerVerb >= 0 && sentencesPerVerb <= maxSentencesPerVerb,
   fn: ({ history }, settings) => {
-    const verbs = utilsShuffle(VERBS_SHUFFLED);
-    if (settings.leastPracticed) {
+    const verbs = utilsShuffle(verbsByType[settings.verbType]);
+    if (settings.selection === 'leastPracticed') {
       verbs.sort((a, b) => history[a.en].completions - history[b.en].completions);
+    } else {
+      verbs.sort((a, b) => a.bncVerbRank - b.bncVerbRank);
     }
-    const selected = verbs.slice(0, settings.verbCount);
-    const order = settings.leastPracticed ? utilsShuffle(selected) : selected;
-    return newQuiz(order.map(verb => ({
+    const selected = utilsShuffle(verbs.slice(0, settings.verbCount));
+    return newQuiz(selected.map(verb => ({
       verb, fields: wordFields, cells: utilsShuffle(matrixCells).slice(0, settings.sentencesPerVerb),
     })));
   },

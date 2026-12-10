@@ -24,7 +24,6 @@ import {
   retryMistakes,
 } from '../quiz';
 import { QuizMapTableCellNumberToTensesNaming } from '../quiz-map-table-cell-number-to-tenses-naming';
-import { VERBS_SHUFFLED } from '../verbs_shuffled';
 import { QuizResults } from './quiz-results';
 import { QuizSetup } from './quiz-setup';
 import { VerbDetails } from './verb-details';
@@ -228,7 +227,6 @@ export function App() {
       </Toolbar>
       {quiz.phase === 'setup' && (
         <QuizSetup
-          maxVerbs={VERBS_SHUFFLED.length}
           maxSentences={maxSentencesPerVerb}
           onStart={start}
         />

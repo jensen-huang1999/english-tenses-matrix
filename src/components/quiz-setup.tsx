@@ -1,13 +1,19 @@
-import { Button, Card, Checkbox, Input } from 'antd';
+import { Button, Card, Input, Radio } from 'antd';
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import type { QuizSettings } from '../quiz';
+import { verbsByType, type VerbFilter } from '../verbs_shuffled';
 
 type QuizSetupProps = {
-  maxVerbs: number;
   maxSentences: number;
   onStart: (settings: QuizSettings) => void;
 };
+
+const filterOptions = [
+  { value: 'all', label: 'Все' },
+  { value: 'irregular', label: 'Только неправильные' },
+  { value: 'regular', label: 'Только правильные' },
+] as const;
 
 const Setup = styled.main`
   box-sizing: border-box;
@@ -35,10 +41,28 @@ const Setup = styled.main`
     gap: 1.25rem;
   }
 
-  label[for] {
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  label[for], legend {
     display: block;
+    padding: 0;
     margin-bottom: 0.4rem;
     font-weight: 600;
+  }
+
+  .ant-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .selection {
+    flex-direction: column;
   }
 
   p {
@@ -47,18 +71,27 @@ const Setup = styled.main`
   }
 `;
 
-export function QuizSetup({ maxVerbs, maxSentences, onStart }: QuizSetupProps) {
-  const [verbCount, setVerbCount] = useState(String(Math.min(10, maxVerbs)));
+export function QuizSetup({ maxSentences, onStart }: QuizSetupProps) {
+  const [verbType, setVerbType] = useState<VerbFilter>('all');
+  const [verbCount, setVerbCount] = useState(String(Math.min(10, verbsByType.all.length)));
   const [sentencesPerVerb, setSentencesPerVerb] = useState(String(Math.min(3, maxSentences)));
-  const [leastPracticed, setLeastPracticed] = useState(false);
+  const [selection, setSelection] = useState<QuizSettings['selection']>('popular');
+  const maxVerbs = verbsByType[verbType].length;
+
+  function changeVerbType(nextType: VerbFilter) {
+    setVerbType(nextType);
+    const limit = verbsByType[nextType].length;
+    if (Number(verbCount) > limit) setVerbCount(String(limit));
+  }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (event.currentTarget.reportValidity()) {
       onStart({
+        verbType,
         verbCount: Number(verbCount),
         sentencesPerVerb: Number(sentencesPerVerb),
-        leastPracticed,
+        selection,
       });
     }
   }
@@ -72,6 +105,23 @@ export function QuizSetup({ maxVerbs, maxSentences, onStart }: QuizSetupProps) {
         <form
           onSubmit={handleSubmit}
         >
+          <fieldset>
+            <legend>Тип глаголов</legend>
+            <Radio.Group
+              name="quiz-verb-type"
+              value={verbType}
+            >
+              {filterOptions.map(({ value, label }) => (
+                <Radio
+                  key={value}
+                  value={value}
+                  onChange={() => { changeVerbType(value); }}
+                >
+                  {label}
+                </Radio>
+              ))}
+            </Radio.Group>
+          </fieldset>
           <div>
             <label
               htmlFor="quiz-verb-count"
@@ -118,12 +168,19 @@ export function QuizSetup({ maxVerbs, maxSentences, onStart }: QuizSetupProps) {
               От 0 до {maxSentences}. При 0 проверяются только перевод и Past Simple.
             </p>
           </div>
-          <Checkbox
-            checked={leastPracticed}
-            onChange={event => { setLeastPracticed(event.target.checked); }}
-          >
-            Выбрать глаголы с наименьшим числом полных ответов
-          </Checkbox>
+          <fieldset>
+            <legend>Как выбрать глаголы</legend>
+            <Radio.Group
+              className="selection"
+              name="quiz-selection"
+              value={selection}
+              options={[
+                { value: 'popular', label: 'Выбрать самые популярные' },
+                { value: 'leastPracticed', label: 'Выбрать глаголы с наименьшим числом полных ответов' },
+              ]}
+              onChange={event => { setSelection(event.target.value === 'leastPracticed' ? 'leastPracticed' : 'popular'); }}
+            />
+          </fieldset>
           <Button
             htmlType="submit"
             type="primary"
