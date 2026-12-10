@@ -7,6 +7,7 @@ import { verbsByType, type VerbFilter } from '../verbs_shuffled';
 type QuizSetupProps = {
   maxSentences: number;
   onStart: (settings: QuizSettings) => void;
+  onOpenSoundSettings: () => void;
 };
 
 const filterOptions = [
@@ -71,7 +72,7 @@ const Setup = styled.main`
   }
 `;
 
-export function QuizSetup({ maxSentences, onStart }: QuizSetupProps) {
+export function QuizSetup({ maxSentences, onStart, onOpenSoundSettings }: QuizSetupProps) {
   const [verbType, setVerbType] = useState<VerbFilter>('all');
   const [verbCount, setVerbCount] = useState(String(Math.min(10, verbsByType.all.length)));
   const [sentencesPerVerb, setSentencesPerVerb] = useState(String(Math.min(3, maxSentences)));
@@ -181,6 +182,13 @@ export function QuizSetup({ maxSentences, onStart }: QuizSetupProps) {
               onChange={event => { setSelection(event.target.value === 'leastPracticed' ? 'leastPracticed' : 'popular'); }}
             />
           </fieldset>
+          <Button
+            htmlType="button"
+            aria-haspopup="dialog"
+            onClick={onOpenSoundSettings}
+          >
+            Настройки звука
+          </Button>
           <Button
             htmlType="submit"
             type="primary"

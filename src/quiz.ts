@@ -1,8 +1,9 @@
-import { createEvent, createStore, merge, sample } from 'effector';
+import { createEffect, createEvent, createStore, merge, sample } from 'effector';
 import type { Verb } from './domain';
 import type { Fields, WordField } from './form-model';
 import { quizMapNumberToPronoun } from './quiz-map-number-to-pronoun';
 import { quizMapNumberToFuncTenseValidation } from './quiz-map-number-to-func-tense-validation';
+import { playQuizSound, type QuizSound } from './quiz-sounds';
 import { utilsShuffle } from './utils-shuffle';
 import { $verbHistory, verbCompleted, verbMistakesRecorded } from './verb-history';
 import { verbsByType, type VerbFilter } from './verbs_shuffled';
@@ -246,6 +247,12 @@ const sentenceChecked = sample({
 
 const answerChecked = merge([wordChecked, sentenceChecked]);
 $quiz.on(answerChecked, (_, result) => result.quiz);
+const playQuizSoundFx = createEffect(playQuizSound);
+sample({
+  clock: answerChecked,
+  fn: ({ wrong }): QuizSound => wrong.length ? 'error' : 'celebration',
+  target: playQuizSoundFx,
+});
 sample({ clock: answerChecked, filter: result => result.creditCompletion, fn: result => result.verb, target: verbCompleted });
 sample({
   clock: answerChecked, filter: result => result.wrong.length > 0,

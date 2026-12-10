@@ -27,6 +27,7 @@ import { QuizMapTableCellNumberToTensesNaming } from '../quiz-map-table-cell-num
 import { Dialog } from './dialog';
 import { QuizResults } from './quiz-results';
 import { QuizSetup } from './quiz-setup';
+import { SoundSettings } from './sound-settings';
 import { VerbDetails } from './verb-details';
 import { VerbHistoryModal } from './verb-history-modal';
 
@@ -163,7 +164,7 @@ const wordInputs = {
 };
 
 export function App() {
-  const [modal, setModal] = useState<'verb' | 'matrix' | 'history' | null>(null);
+  const [modal, setModal] = useState<'verb' | 'matrix' | 'history' | 'sound' | null>(null);
   const {
     quiz, stats, mistakes, values, correctness, firstSubmitted, firstDone, secondSubmitted,
     start, retry, showSetup, back, changeField, submitFirst, submitSecond,
@@ -231,6 +232,7 @@ export function App() {
         <QuizSetup
           maxSentences={maxSentencesPerVerb}
           onStart={start}
+          onOpenSoundSettings={() => { setModal('sound'); }}
         />
       )}
       {quiz.phase === 'results' && (
@@ -398,6 +400,14 @@ export function App() {
         open={modal === 'history'}
         onClose={closeModal}
       />
+      <Dialog
+        title="Настройки звука"
+        open={modal === 'sound'}
+        onClose={closeModal}
+        width={420}
+      >
+        <SoundSettings />
+      </Dialog>
     </Layout>
   );
 }
