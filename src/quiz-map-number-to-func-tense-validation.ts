@@ -1,34 +1,78 @@
-import { Verb } from './domain';
+import type { Verb } from './domain';
 
-const template1FutureInterrogative = (verb: Verb, pronoun: string) => `Will ${pronoun} ${verb.en}?`;
-const template2FutureAffirmative = (verb: Verb, pronoun: string) => `${pronoun[0].toUpperCase() + pronoun.slice(1)} will ${verb.en}`;
-const template3FutureNegative = (verb: Verb, pronoun: string) => `${pronoun[0].toUpperCase() + pronoun.slice(1)} will not ${verb.en}`;
-// ===============
-const template4PresentInterrogative = (verb: Verb, pronoun: string) => {
-  const isHeShe = pronoun.toLowerCase() === 'he' || pronoun.toLowerCase() === 'she';
-  return `Do${isHeShe ? 'es' : ''} ${pronoun} ${verb.en}?`;
+type SentenceTemplate = (verb: Verb, pronoun: string) => string[];
+
+function capitalize(word: string): string {
+  return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
+function isThirdPersonSingular(pronoun: string): boolean {
+  return pronoun === 'he' || pronoun === 'she' || pronoun === 'it';
+}
+
+function thirdPersonForm(verb: string): string {
+  if (verb === 'have') return 'has';
+  if (/[^aeiou]y$/.test(verb)) return verb.slice(0, -1) + 'ies';
+  if (/(?:s|sh|ch|x|z)$/.test(verb) || verb === 'do' || verb === 'go') return verb + 'es';
+  return verb + 's';
+}
+
+function presentBe(pronoun: string): string {
+  if (pronoun.toLowerCase() === 'i') return 'am';
+  return isThirdPersonSingular(pronoun) ? 'is' : 'are';
+}
+
+function pastBe(pronoun: string): string {
+  return pronoun.toLowerCase() === 'i' || isThirdPersonSingular(pronoun) ? 'was' : 'were';
+}
+
+function negativeForms(pronoun: string, auxiliary: string, verb?: string): string[] {
+  const subject = capitalize(pronoun);
+  const ending = verb ? ' ' + verb : '';
+  const full = `${subject} ${auxiliary} not${ending}`;
+  if (auxiliary === 'am') return [full, "I'm not"];
+  const contracted = auxiliary === 'will' ? "won't" : `${auxiliary}n't`;
+  return [full, `${subject} ${contracted}${ending}`];
+}
+
+const futureQuestion: SentenceTemplate = (verb, pronoun) => [`Will ${pronoun} ${verb.en}?`];
+const futureAffirmative: SentenceTemplate = (verb, pronoun) => [`${capitalize(pronoun)} will ${verb.en}`];
+const futureNegative: SentenceTemplate = (verb, pronoun) => negativeForms(pronoun, 'will', verb.en);
+
+const presentQuestion: SentenceTemplate = (verb, pronoun) => {
+  if (verb.en === 'be') return [`${capitalize(presentBe(pronoun))} ${pronoun}?`];
+  const auxiliary = isThirdPersonSingular(pronoun) ? 'Does' : 'Do';
+  return [`${auxiliary} ${pronoun} ${verb.en}?`];
 };
-const template5PresentAffirmative = (verb: Verb, pronoun: string) => {
-  const isHeShe = pronoun.toLowerCase() === 'he' || pronoun.toLowerCase() === 'she';
-  return `${pronoun[0].toUpperCase() + pronoun.slice(1)} ${verb.en}${isHeShe ? 's' : ''}`;
+
+const presentAffirmative: SentenceTemplate = (verb, pronoun) => {
+  if (verb.en === 'be') return [`${capitalize(pronoun)} ${presentBe(pronoun)}`];
+  const form = isThirdPersonSingular(pronoun) ? thirdPersonForm(verb.en) : verb.en;
+  return [`${capitalize(pronoun)} ${form}`];
 };
-const template6PresentNegative = (verb: Verb, pronoun: string) => {
-  const isHeShe = pronoun.toLowerCase() === 'he' || pronoun.toLowerCase() === 'she';
-  return `${pronoun[0].toUpperCase() + pronoun.slice(1)} do${isHeShe ? 'esn\'t' : 'n\'t'} ${verb.en}`;
+
+const presentNegative: SentenceTemplate = (verb, pronoun) => {
+  if (verb.en === 'be') return negativeForms(pronoun, presentBe(pronoun));
+  return negativeForms(pronoun, isThirdPersonSingular(pronoun) ? 'does' : 'do', verb.en);
 };
-// ===============
-const template7PastInterrogative = (verb: Verb, pronoun: string) => `Did ${pronoun} ${verb.en}?`;
-const template8PastAffirmative = (verb: Verb, pronoun: string) => `${pronoun[0].toUpperCase() + pronoun.slice(1)} ${verb.simplePast ? verb.simplePast : verb.en + 'd'}`;
-const template9PastNegative = (verb: Verb, pronoun: string) => `${pronoun[0].toUpperCase() + pronoun.slice(1)} didn't ${verb.en}`;
+
+const pastQuestion: SentenceTemplate = (verb, pronoun) => {
+  if (verb.en === 'be') return [`${capitalize(pastBe(pronoun))} ${pronoun}?`];
+  return [`Did ${pronoun} ${verb.en}?`];
+};
+
+const pastAffirmative: SentenceTemplate = (verb, pronoun) => {
+  const forms = verb.en === 'be' ? [pastBe(pronoun)] : [verb.simplePast, ...(verb.otherPastForms ?? [])];
+  return forms.map(form => `${capitalize(pronoun)} ${form}`);
+};
+
+const pastNegative: SentenceTemplate = (verb, pronoun) => {
+  if (verb.en === 'be') return negativeForms(pronoun, pastBe(pronoun));
+  return negativeForms(pronoun, 'did', verb.en);
+};
 
 export const quizMapNumberToFuncTenseValidation = [
-  template1FutureInterrogative,
-  template2FutureAffirmative,
-  template3FutureNegative,
-  template4PresentInterrogative,
-  template5PresentAffirmative,
-  template6PresentNegative,
-  template7PastInterrogative,
-  template8PastAffirmative,
-  template9PastNegative,
+  futureQuestion, futureAffirmative, futureNegative,
+  presentQuestion, presentAffirmative, presentNegative,
+  pastQuestion, pastAffirmative, pastNegative,
 ];

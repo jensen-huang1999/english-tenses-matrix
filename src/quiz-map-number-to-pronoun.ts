@@ -1,5 +1,5 @@
 export const quizMapNumberToPronoun: Array<string> = [
-  'i',
+  'I',
   'you',
   'we',
   'they',

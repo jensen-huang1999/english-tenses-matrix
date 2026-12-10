@@ -1,430 +1,381 @@
-import * as Icons from '@ant-design/icons';
-import { CheckCircleOutlined } from '@ant-design/icons';
-import * as Antd from 'antd';
-import { Input } from 'antd';
-import { Content } from 'antd/es/layout/layout';
+import { InfoCircleOutlined } from '@ant-design/icons';
+import { Button, Divider, Input, Layout, Modal, Space } from 'antd';
+import confetti, { type Options } from 'canvas-confetti';
 import { useUnit } from 'effector-react';
-import React, { use, useEffect, useState } from 'react';
-import styled, { css } from 'styled-components';
+import React, { useEffect, useState } from 'react';
+import styled from 'styled-components';
+import imageTensesMatrix from '../images/tenses-matrix.png';
 import {
+  $currentWordCorrectness,
+  $isFirstStepDone,
   $isSubmittedFirstStep,
   $isSubmittedSecondStep,
-  $touched,
+  $mistakes,
+  $quiz,
+  $stats,
   $values,
-  eventHandleFieldBlurred,
-  eventHandleFieldChanged,
-  eventHandleFieldFocused,
   eventSubmittedFirstStep,
   eventSubmittedSecondStep,
-} from '../form-model';
-import '../quiz';
-import { VerbDetails } from './verb-details';
-import imageTensesMatrix from '../images/tenses-matrix.png';
-import { $currentWordCorrectness, $quiz, $done } from '../quiz';
-import { quizMapNumberToPronoun } from '../quiz-map-number-to-pronoun';
-import {
-  QuizMapTableCellNumberToTensesNaming,
-} from '../quiz-map-table-cell-number-to-tenses-naming';
+  fieldChanged,
+  maxSentencesPerVerb,
+  openSetup,
+  previousSentence,
+  quizStarted,
+  retryMistakes,
+} from '../quiz';
+import { QuizMapTableCellNumberToTensesNaming } from '../quiz-map-table-cell-number-to-tenses-naming';
 import { VERBS_SHUFFLED } from '../verbs_shuffled';
-import confetti, { Options } from 'canvas-confetti';
+import { QuizResults } from './quiz-results';
+import { QuizSetup } from './quiz-setup';
+import { VerbDetails } from './verb-details';
 
-const ScMainRow = styled.div`
-    font-size: 2.5vw;
-    display: flex;
-    align-items: center;
+const Shell = styled(Layout)`
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  background: #f5f5f5;
+
+  > main {
+    min-height: auto;
+    flex: 1;
+  }
 `;
-const ScButton = styled(Antd.Button)`
+
+const Toolbar = styled.header<{ $overlay: boolean }>`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: max(8px, 1vw) 2vw;
+
+  @media (min-width: 42rem) and (min-height: 26rem) {
+    position: ${({ $overlay }) => $overlay ? 'absolute' : 'static'};
+    top: 0;
+    right: 0;
+    z-index: 1;
+  }
+`;
+
+const Exercise = styled(Layout.Content)`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+`;
+
+const Row = styled.form`
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: max(1.25rem, 2.5vw);
+
+  .ant-space-compact {
+    height: max(2.25rem, 3vw);
+  }
+
+  .ant-space-compact .ant-input, .ant-space-compact .ant-btn {
+    height: 100%;
+    width: max(8rem, 15vw);
+  }
+
+  .ant-input {
+    font-size: max(0.875rem, 1.3vw);
+  }
+
+  .ant-input.correct {
+    background: rgba(33, 179, 5, 0.35);
+  }
+
+  .ant-space-compact .ant-btn {
+    font-size: max(0.875rem, 1.5vw);
     line-height: 1;
-`;
-const ScWordInSentenceRow = styled.div<{ $enable: boolean; }>`
-    font-size: 2.5vw;
-    display: flex;
-    align-items: center;
+  }
 
-    ${(props) => (props.$enable ? '' : css`
-        filter: grayscale(1);
-        pointer-events: none;
-    `)}
-    p {
-        margin: 0;
-    }
-`;
+  &[aria-disabled='true'] {
+    filter: grayscale(1);
+  }
 
-const ScVerb = styled.div`
-    background: #fff;
-    box-shadow: 0 0 13px 0 rgba(0, 0, 0, 0.05);
-    border-radius: 10px;
-    padding: 0.5vw 2vw;
-    display: block;
-    position: relative;
-    margin: 0 1.1vw 0 0;
+  .back {
+    position: absolute;
+    left: calc(100% + 1.1vw);
+  }
 
-    button {
-        position: absolute;
-        top: 0;
-        left: 0;
-        transform: translate(-35%, -35%);
-        transform-origin: 50% 50%;
-        margin: 0;
+  @media (max-width: 42rem) {
+    width: 100%;
+    padding: 0 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.75rem;
+
+    .ant-space-compact {
+      width: 100%;
     }
 
-    //&:before {
-    //    content: '';
-    //    width: 100%;
-    //    height: 1px;
-    //    position: absolute;
-    //    display: block;
-    //    background: #000;
-    //    left: 50%;
-    //    top: 50%;
-    //    transform: translate(-50%, -50%);
-    //}
-    //&:after {
-    //    content: '';
-    //    height: 100%;
-    //    width: 1px;
-    //    position: absolute;
-    //    display: block;
-    //    background: #000;
-    //    left: 50%;
-    //    top: 50%;
-    //    transform: translate(-50%, -50%);
-    //}
+    .ant-space-compact .ant-input, .ant-space-compact .ant-btn {
+      flex: 1;
+      min-width: 0;
+      width: 0;
+    }
+
+    .back {
+      position: static;
+    }
+  }
 `;
 
-const ScTenseAndPronounce = styled.div`
-    font-size: 1.1vw;
-    width: 11vw;
-    text-align: center;
-    margin-right: 1.1vw;
+const Badge = styled.div`
+  position: relative;
+  margin-right: 1.1vw;
+  padding: 0.5vw 2vw;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 13px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+
+  &.word {
+    line-height: 1;
+    padding-left: max(1.4rem, 2vw);
+    padding-bottom: 0.9vw;
+  }
+
+  button {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-35%, -35%);
+  }
 `;
+
+const Prompt = styled.div`
+  width: max(8rem, 11vw);
+  margin-right: 1.1vw;
+  font-size: max(0.8rem, 1.1vw);
+  text-align: center;
+`;
+
+const wordInputs = {
+  translate: { label: 'Перевод', placeholder: 'translate' },
+  simplePast: { label: 'Past Simple', placeholder: 'simple past' },
+};
 
 export function App() {
-  const [isVerbModalOpen, setIsVerbModalOpen] = useState(false);
-  const handleShowVerbModal = () => {
-    setIsVerbModalOpen(true);
-  };
-  const handleCloseVerbModal = () => {
-    setIsVerbModalOpen(false);
-  };
-
-  const [isHintModalOpen, setIsHintModalOpen] = useState(false);
-  const handleShowHintModal = () => {
-    setIsHintModalOpen(true);
-  };
-  const handleCloseHintModal = () => {
-    setIsHintModalOpen(false);
-  };
-
-  const values = useUnit($values);
-  const touched = useUnit($touched);
-  const quiz = useUnit($quiz);
-  const currentWordCorrectness = useUnit($currentWordCorrectness);
-  const isSubmittedFirstStep = useUnit($isSubmittedFirstStep);
-  const isSubmittedSecondStep = useUnit($isSubmittedSecondStep);
-  const isDone = useUnit($done);
-  const submitFirstStep = useUnit(eventSubmittedFirstStep);
-  const submitSecondStep = useUnit(eventSubmittedSecondStep);
-
-  const curVerb = VERBS_SHUFFLED[quiz.verbIndex];
-
-  const isFirstStepDone = isSubmittedFirstStep && currentWordCorrectness.translate && currentWordCorrectness.simplePast;
+  const [modal, setModal] = useState<'verb' | 'matrix' | null>(null);
+  const {
+    quiz, stats, mistakes, values, correctness, firstSubmitted, firstDone, secondSubmitted,
+    start, retry, showSetup, back, changeField, submitFirst, submitSecond,
+  } = useUnit({
+    quiz: $quiz,
+    stats: $stats,
+    mistakes: $mistakes,
+    values: $values,
+    correctness: $currentWordCorrectness,
+    firstSubmitted: $isSubmittedFirstStep,
+    firstDone: $isFirstStepDone,
+    secondSubmitted: $isSubmittedSecondStep,
+    start: quizStarted,
+    retry: retryMistakes,
+    showSetup: openSetup,
+    back: previousSentence,
+    changeField: fieldChanged,
+    submitFirst: eventSubmittedFirstStep,
+    submitSecond: eventSubmittedSecondStep,
+  });
 
   useEffect(() => {
-    if (!isDone) return;
-    const count = 200;
-    const defaults = {
-      origin: { y: 0.7 },
-    };
-
-    function fire(particleRatio: number, opts: Options | undefined) {
+    if (quiz.phase !== 'results') return;
+    function fire(ratio: number, options: Options) {
       void confetti({
-        ...defaults,
-        ...opts,
-        particleCount: Math.floor(count * particleRatio)
+        origin: { y: 0.7 },
+        disableForReducedMotion: true,
+        ...options,
+        particleCount: Math.floor(200 * ratio),
       });
     }
+    fire(0.25, { spread: 26, startVelocity: 55 });
+    fire(0.2, { spread: 60 });
+    fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+    fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+    fire(0.1, { spread: 120, startVelocity: 45 });
+  }, [quiz.phase]);
 
-    fire(0.25, {
-      spread: 26,
-      startVelocity: 55,
-    });
-    fire(0.2, {
-      spread: 60,
-    });
-    fire(0.35, {
-      spread: 100,
-      decay: 0.91,
-      scalar: 0.8
-    });
-    fire(0.1, {
-      spread: 120,
-      startVelocity: 25,
-      decay: 0.92,
-      scalar: 1.2
-    });
-    fire(0.1, {
-      spread: 120,
-      startVelocity: 45,
-    });
-  }, [isDone])
+  const task = quiz.phase === 'active' ? quiz.plan[quiz.verbIndex] : undefined;
+  const cell = task?.cells[quiz.tensesIndex];
+  function closeModal() {
+    setModal(null);
+  }
+
   return (
-    <Antd.ConfigProvider
-      theme={{
-        token: {
-          // colorPrimary: '#00b96b',
-        },
-      }}
-    >
-      <Antd.Button
-        type={'primary'}
-        shape={'round'}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          position: 'absolute',
-          top: '1vw',
-          left: 0,
-          transform: 'translateX(calc(-100% + 100vw - 2vw))',
-        }}
-        size={'middle'}
-        onClick={handleShowHintModal}
+    <Shell>
+      <Toolbar
+        $overlay={Boolean(task)}
       >
-        ? Tenses Matrix
-      </Antd.Button>
-      <Antd.Layout>
-        <Content
-          style={{
-            padding: '0',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
+        <Button
+          type="primary"
+          shape="round"
+          onClick={() => { setModal('matrix'); }}
         >
-          <p>{`1/${String(VERBS_SHUFFLED.length)}`}</p>
-          <Antd.Divider/>
-          <ScMainRow>
-            <ScVerb
-              style={{
-                lineHeight: '100%',
-                paddingBottom: '0.9vw',
-              }}
-            >
-              <Antd.Button
-                type={'primary'}
-                shape={'circle'}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-                icon={<Icons.InfoCircleOutlined/>}
-                size={'middle'}
-                onClick={handleShowVerbModal}
-              />
-              {curVerb.en}
-            </ScVerb>
-            <Antd.Space.Compact
-              style={{
-                width: '100%',
-                height: '3vw',
-              }}
-            >
-              <Input
-                name={'translate'}
-                status={
-                  (
-                    !currentWordCorrectness.translate
-                    && isSubmittedFirstStep
-                  )
-                    ? 'error'
-                    : undefined
-                }
-                value={values.translate}
-                placeholder={'translate'}
-                size={'large'}
-                style={{
-                  fontSize: '1.3vw',
-                  width: '15vw',
-                  background: currentWordCorrectness.translate
-                  && isSubmittedFirstStep ? 'rgba(33,179,5,0.35)' : '#fff',
-                }}
-                onChange={eventHandleFieldChanged}
-                onFocus={eventHandleFieldFocused}
-                onBlur={eventHandleFieldBlurred}
-              />
-              <Antd.Input
-                name={'simplePast'}
-                status={
-                  (
-                    !currentWordCorrectness.simplePast
-                    && isSubmittedFirstStep
-                  )
-                    ? 'error'
-                    : undefined
-                }
-                value={values.simplePast}
-                placeholder={'simple past'}
-                size={'large'}
-                style={{
-                  fontSize: '1.3vw',
-                  width: '15vw',
-                  background: currentWordCorrectness.simplePast
-                  && touched.simplePast
-                  && isSubmittedFirstStep ? 'rgba(33,179,5,0.35)' : '',
-                }}
-                onChange={eventHandleFieldChanged}
-                onFocus={eventHandleFieldFocused}
-                onBlur={eventHandleFieldBlurred}
-              />
-              <ScButton
-                type={'primary'}
-                style={{
-                  fontSize: '1.5vw',
-                  width: '15vw',
-                  height: '100%',
-                }}
-                onClick={() => {
-                  submitFirstStep();
-                }}
-              >
-                {'check'}
-              </ScButton>
-            </Antd.Space.Compact>
-          </ScMainRow>
-          <Antd.Divider/>
-          <ScWordInSentenceRow
-            $enable={ isFirstStepDone }
-          >
-            <ScVerb>
-              {`${String(quiz.tensesIndex + 1)} / ${String(quiz.tensesList.length)}`}
-            </ScVerb>
-            <ScTenseAndPronounce>
-              {
-                `${
-                  QuizMapTableCellNumberToTensesNaming[Number(
-                    quiz.tensesList[quiz.tensesIndex].slice(0, 1),
-                  )]
-                } with "${
-                  quizMapNumberToPronoun[Number(
-                    quiz.tensesList[quiz.tensesIndex].slice(1, 2),
-                  )]
-                }" pronoun`
-              }
-              &nbsp;
-            </ScTenseAndPronounce>
-            <Antd.Space.Compact
-              style={{
-                alignItems: 'stretch',
-                height: '3vw',
-              }}
-            >
-
-              <Antd.Input
-                name={'usageInSentence'}
-                status={
-                  (
-                    !currentWordCorrectness.usageInSentence
-                    && isSubmittedSecondStep
-                    && isSubmittedFirstStep
-                  )
-                    ? 'error'
-                    : undefined
-                }
-                value={values.usageInSentence}
-                placeholder={'usage in sentence'}
-                size={'large'}
-                style={{
-                  fontSize: '1.3vw',
-                  width: '15vw',
-                  background: currentWordCorrectness.usageInSentence
-                  && touched.usageInSentence
-                  && isSubmittedFirstStep
-                  && isSubmittedSecondStep ? 'rgba(33,179,5,0.35)' : '',
-                }}
-                onChange={eventHandleFieldChanged}
-                onFocus={eventHandleFieldFocused}
-                onBlur={eventHandleFieldBlurred}
-              />
-              <ScButton
-                type={'primary'}
-                style={{
-                  fontSize: '1.5vw',
-                  width: '15vw',
-                  height: 'auto',
-                }}
-                onClick={() => {
-                  submitSecondStep();
-                }}
-              >
-                {'check'}
-              </ScButton>
-            </Antd.Space.Compact>
-          </ScWordInSentenceRow>
-          {/* <pre> */}
-          {/*   values:{ */}
-          {/*   JSON.stringify(values, null, 2) */}
-          {/* }<br/> */}
-          {/*   currentWordCorrectness:{ */}
-          {/*   JSON.stringify(currentWordCorrectness, null, 2) */}
-          {/* }<br/> */}
-          {/*   touched:{ */}
-          {/*   JSON.stringify(touched, null, 2) */}
-          {/* }<br/> */}
-          {/* </pre> */}
-          {/* <pre> */}
-          {/*   { */}
-          {/*     JSON.stringify(quiz, null, 2) */}
-          {/*   } */}
-          {/* </pre> */}
-        </Content>
-      </Antd.Layout>
-      <Antd.Modal
-        // title={'Basic Modal'}
-        open={isVerbModalOpen}
-        onOk={handleCloseVerbModal}
-        onCancel={handleCloseVerbModal}
-        footer={[
-          <Antd.Button
-            key={'button'}
-            type={'primary'}
-            onClick={handleCloseVerbModal}
-          >
-            {'Hide'}
-          </Antd.Button>,
-        ]}
-        centered
-      >
-        <VerbDetails
-          verb={curVerb}
+          ? Tenses Matrix
+        </Button>
+      </Toolbar>
+      {quiz.phase === 'setup' && (
+        <QuizSetup
+          maxVerbs={VERBS_SHUFFLED.length}
+          maxSentences={maxSentencesPerVerb}
+          onStart={start}
         />
-      </Antd.Modal>
-      <Antd.Modal
-        centered
-        // title={'Basic Modal'}
-        open={isHintModalOpen}
-        onOk={handleCloseHintModal}
-        onCancel={handleCloseHintModal}
-        footer={[
-          <Antd.Button
-            key={'button'}
-            type={'primary'}
-            onClick={handleCloseHintModal}
+      )}
+      {quiz.phase === 'results' && (
+        <QuizResults
+          isRetry={quiz.mode === 'retry'}
+          stats={stats}
+          mistakes={mistakes}
+          onRetry={retry}
+          onSetup={showSetup}
+        />
+      )}
+      {task && (
+        <Exercise
+          lang="ru"
+        >
+          <p>
+            {quiz.verbIndex + 1}/{quiz.plan.length}
+          </p>
+          <Divider />
+          <Row
+            onSubmit={event => {
+              event.preventDefault();
+              if (task.fields.length) submitFirst();
+            }}
           >
-            {'Hide'}
-          </Antd.Button>,
-        ]}
-        width={'50vw'}
+            <Badge
+              className="word"
+            >
+              <span
+                lang="en"
+              >
+                {task.verb.en}
+              </span>
+              <Button
+                type="primary"
+                htmlType="button"
+                shape="circle"
+                icon={<InfoCircleOutlined />}
+                aria-label={`Справка о глаголе ${task.verb.en}`}
+                onClick={() => { setModal('verb'); }}
+              />
+            </Badge>
+            {task.fields.length > 0 && (
+              <Space.Compact>
+                {task.fields.map(field => (
+                  <Input
+                    key={field}
+                    name={field}
+                    aria-label={wordInputs[field].label}
+                    placeholder={wordInputs[field].placeholder}
+                    value={values[field]}
+                    autoComplete="off"
+                    size="large"
+                    status={firstSubmitted && !correctness[field] ? 'error' : undefined}
+                    aria-invalid={firstSubmitted && !correctness[field]}
+                    className={firstSubmitted && correctness[field] ? 'correct' : undefined}
+                    onChange={event => changeField({ key: field, value: event.target.value })}
+                  />
+                ))}
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  size="large"
+                  lang="en"
+                >
+                  check
+                </Button>
+              </Space.Compact>
+            )}
+          </Row>
+          {cell && (
+            <>
+              <Divider />
+              <Row
+                aria-disabled={!firstDone}
+                onSubmit={event => {
+                  event.preventDefault();
+                  if (firstDone) submitSecond();
+                }}
+              >
+                <Badge>
+                  {quiz.tensesIndex + 1} / {task.cells.length}
+                </Badge>
+                <Prompt
+                  lang="en"
+                >
+                  {QuizMapTableCellNumberToTensesNaming[cell.tenseIndex]} with &quot;{cell.pronoun}&quot; pronoun
+                </Prompt>
+                <Space.Compact>
+                  <Input
+                    name="usageInSentence"
+                    aria-label="Предложение на английском"
+                    placeholder="usage in sentence"
+                    value={values.usageInSentence}
+                    autoComplete="off"
+                    disabled={!firstDone}
+                    size="large"
+                    status={secondSubmitted && !correctness.usageInSentence ? 'error' : undefined}
+                    aria-invalid={secondSubmitted && !correctness.usageInSentence}
+                    className={secondSubmitted && correctness.usageInSentence ? 'correct' : undefined}
+                    onChange={event => changeField({ key: 'usageInSentence', value: event.target.value })}
+                  />
+                  <Button
+                    type="primary"
+                    htmlType="submit"
+                    size="large"
+                    disabled={!firstDone}
+                    lang="en"
+                  >
+                    check
+                  </Button>
+                </Space.Compact>
+                <Button
+                  className="back"
+                  htmlType="button"
+                  size="large"
+                  disabled={!firstDone || quiz.tensesIndex === 0}
+                  onClick={back}
+                >
+                  Назад
+                </Button>
+              </Row>
+            </>
+          )}
+          <Modal
+            title={task.verb.en}
+            open={modal === 'verb'}
+            onCancel={closeModal}
+            footer={null}
+            centered
+          >
+            <VerbDetails
+              verb={task.verb}
+            />
+          </Modal>
+        </Exercise>
+      )}
+      <Modal
+        title="Tenses Matrix"
+        open={modal === 'matrix'}
+        onCancel={closeModal}
+        footer={null}
+        width="fit-content"
+        style={{ maxWidth: '70vw' }}
+        centered
       >
         <img
-          src={String(imageTensesMatrix)}
-          alt=""
-          width="100%"
-          style={{ marginTop: '5vw' }}
+          src={imageTensesMatrix}
+          alt="Образование вопросов, утверждений и отрицаний в Future Simple, Present Simple и Past Simple"
+          style={{ display: 'block', maxWidth: '100%', maxHeight: '70vh', maxBlockSize: '70dvh', margin: '0 auto' }}
         />
-      </Antd.Modal>
-    </Antd.ConfigProvider>
+      </Modal>
+    </Shell>
   );
 }

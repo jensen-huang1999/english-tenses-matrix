@@ -1,133 +1,265 @@
-import * as eff from 'effector';
-import {
-  $values,
-  eventResetTenses,
-  eventSubmittedFirstStep,
-  eventSubmittedSecondStep,
-  Fields,
-} from './form-model';
+import { createEvent, createStore, merge, sample } from 'effector';
+import type { Verb } from './domain';
+import type { Fields, WordField } from './form-model';
 import { quizMapNumberToPronoun } from './quiz-map-number-to-pronoun';
 import { quizMapNumberToFuncTenseValidation } from './quiz-map-number-to-func-tense-validation';
-import { VERBS_SHUFFLED } from './verbs_shuffled';
 import { utilsShuffle } from './utils-shuffle';
+import { $verbHistory, verbCompleted, verbMistakesRecorded } from './verb-history';
+import { VERBS_SHUFFLED } from './verbs_shuffled';
+
+export type QuizSettings = {
+  verbCount: number;
+  sentencesPerVerb: number;
+  leastPracticed: boolean;
+};
+
+type Cell = { tenseIndex: number; pronoun: string };
+type QuizVerb = { verb: Verb; fields: WordField[]; cells: Cell[] };
+type Field = keyof Fields;
+
+export type QuizMistake = {
+  verb: string;
+  field: Field;
+  tenseIndex?: number;
+  pronoun?: string;
+  answer: string;
+  expected: string[];
+  count: number;
+};
+
+export type QuizStats = {
+  completedVerbs: number;
+  completedSentences: number;
+  firstTrySentences: number;
+  errors: Record<Field, number>;
+};
+
+type Form = {
+  translate: string;
+  simplePast: string;
+  sentences: string[];
+  solvedCount: number;
+  checked: Record<Field, boolean | null>;
+};
 
 type Quiz = {
+  phase: 'setup' | 'active' | 'results';
+  mode: 'practice' | 'retry';
+  plan: QuizVerb[];
   verbIndex: number;
-  tensesList: Array<string>;
   tensesIndex: number;
-  errorsCount: number;
-  isDoneFirstStep: boolean,
+  form: Form;
+  stats: QuizStats;
+  mistakes: Map<string, QuizMistake>;
+};
+
+const wordFields: WordField[] = ['translate', 'simplePast'];
+const matrixCells = quizMapNumberToFuncTenseValidation.flatMap((_, tenseIndex) =>
+  quizMapNumberToPronoun.map(pronoun => ({ tenseIndex, pronoun })),
+);
+export const maxSentencesPerVerb = matrixCells.length;
+
+function newForm(): Form {
+  return {
+    translate: '',
+    simplePast: '',
+    sentences: [],
+    solvedCount: 0,
+    checked: { translate: null, simplePast: null, usageInSentence: null },
+  };
 }
 
-function createShuffleNumbersForMatrixTenses(): Array<string> {
-  return utilsShuffle(
-    new Array(2)
-      .fill(0)
-      // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
-      .map((_, i) => `${Math.floor(i / 6)}${i % 6}`),
-  );
+function newQuiz(plan: QuizVerb[], mode: Quiz['mode'] = 'practice'): Quiz {
+  return {
+    phase: plan.length ? 'active' : 'setup',
+    mode,
+    plan,
+    verbIndex: 0,
+    tensesIndex: 0,
+    form: newForm(),
+    mistakes: new Map<string, QuizMistake>(),
+    stats: {
+      completedVerbs: 0,
+      completedSentences: 0,
+      firstTrySentences: 0,
+      errors: { translate: 0, simplePast: 0, usageInSentence: 0 },
+    },
+  };
 }
-const QuizReset = eff.createEvent();
 
+function wordConfirmed(quiz: Quiz): boolean {
+  return quiz.phase === 'active' &&
+    quiz.plan[quiz.verbIndex].fields.every(field => quiz.form.checked[field] === true);
+}
 
-const $quiz = eff.createStore<Quiz>({
-  verbIndex: 0,
-  tensesList: createShuffleNumbersForMatrixTenses(),
-  tensesIndex: 0,
-  errorsCount: 0,
-  isDoneFirstStep: false,
-})
-  .reset(QuizReset);
+function taskKey(verb: string, field: Field, cell?: Cell): string {
+  return cell ? [verb, field, cell.tenseIndex, cell.pronoun].join('/') : [verb, field].join('/');
+}
 
-const $currentWordCorrectness = eff.createStore<{[key in keyof Fields]: boolean;}>({
-  simplePast: false,
-  translate: false,
-  usageInSentence: false,
-})
-  .reset(QuizReset);
+export const quizStarted = createEvent<QuizSettings>();
+export const openSetup = createEvent();
+export const retryMistakes = createEvent();
+export const previousSentence = createEvent();
+export const fieldChanged = createEvent<{ key: Field; value: string }>();
+export const eventSubmittedFirstStep = createEvent();
+export const eventSubmittedSecondStep = createEvent();
+export const $quiz = createStore<Quiz>(newQuiz([]));
 
-const $done = eff.createStore<boolean>(false);
-
-eff.sample({
-  clock: [eventSubmittedFirstStep, eventSubmittedSecondStep],
-  source: [$values, $quiz] as const,
-  fn: ([values, quiz]): {[key in keyof Fields]: boolean;} => {
-    return {
-      simplePast: values.simplePast.toLowerCase().trim() === VERBS_SHUFFLED[quiz.verbIndex]?.simplePast?.toLowerCase().trim(),
-      translate: values.translate.toLowerCase().trim() === VERBS_SHUFFLED[quiz.verbIndex]?.ru.toLowerCase().trim(),
-      usageInSentence:
-        values.usageInSentence.toLowerCase().trim()
-        ===
-        quizMapNumberToFuncTenseValidation[Number(quiz.tensesList[quiz.tensesIndex].slice(0,1))](
-          VERBS_SHUFFLED[quiz.verbIndex],
-          quizMapNumberToPronoun[Number(quiz.tensesList[quiz.tensesIndex].slice(1,2))],
-        ).toLowerCase().trim(),
+sample({
+  clock: quizStarted,
+  source: { quiz: $quiz, history: $verbHistory },
+  filter: ({ quiz }, { verbCount, sentencesPerVerb }) =>
+    quiz.phase === 'setup' && Number.isInteger(verbCount) && verbCount >= 1 &&
+    verbCount <= VERBS_SHUFFLED.length && Number.isInteger(sentencesPerVerb) &&
+    sentencesPerVerb >= 0 && sentencesPerVerb <= maxSentencesPerVerb,
+  fn: ({ history }, settings) => {
+    const verbs = utilsShuffle(VERBS_SHUFFLED);
+    if (settings.leastPracticed) {
+      verbs.sort((a, b) => history[a.en].completions - history[b.en].completions);
     }
+    const selected = verbs.slice(0, settings.verbCount);
+    const order = settings.leastPracticed ? utilsShuffle(selected) : selected;
+    return newQuiz(order.map(verb => ({
+      verb, fields: wordFields, cells: utilsShuffle(matrixCells).slice(0, settings.sentencesPerVerb),
+    })));
   },
-  target: $currentWordCorrectness,
+  target: $quiz,
 });
 
-eff.sample({
-  clock: $currentWordCorrectness,
-  source: [$currentWordCorrectness, $quiz] as const,
-  filter: ([currentWordCorrectness, quiz]) => {
-    const correct = (
-      currentWordCorrectness.simplePast
-      && currentWordCorrectness.translate
-      && currentWordCorrectness.usageInSentence
-    );
-    return correct && quiz.tensesIndex + 1 < quiz.tensesList.length
-  },
-  fn: ([currentWordCorrectness, quiz]): Quiz => ({
-    ...quiz,
-    tensesIndex: quiz.tensesIndex + 1,
-  }),
-  target: [$quiz, eventResetTenses],
-});
+$quiz
+  .on(openSetup, quiz => quiz.phase === 'results' ? newQuiz([]) : quiz)
+  .on(retryMistakes, quiz => {
+    if (quiz.phase !== 'results' || !quiz.mistakes.size) return quiz;
+    const plan = quiz.plan.map(({ verb, fields, cells }) => ({
+      verb,
+      fields: fields.filter(field => quiz.mistakes.has(taskKey(verb.en, field))),
+      cells: cells.filter(cell => quiz.mistakes.has(taskKey(verb.en, 'usageInSentence', cell))),
+    })).filter(item => item.fields.length || item.cells.length);
+    return newQuiz(plan, 'retry');
+  })
+  .on(fieldChanged, (quiz, { key, value }) => {
+    if (quiz.phase !== 'active') return quiz;
+    const { form, tensesIndex } = quiz;
+    const item = quiz.plan[quiz.verbIndex];
+    if (key === 'usageInSentence') {
+      if (!wordConfirmed(quiz) || tensesIndex >= item.cells.length) return quiz;
+      const sentences = form.sentences.slice();
+      sentences[tensesIndex] = value;
+      return { ...quiz, form: { ...form, sentences, checked: { ...form.checked, usageInSentence: null } } };
+    }
+    if (!item.fields.includes(key)) return quiz;
+    return {
+      ...quiz, form: { ...form, [key]: value, checked: { translate: null, simplePast: null, usageInSentence: null } },
+    };
+  })
+  .on(previousSentence, quiz => {
+    if (!wordConfirmed(quiz) || quiz.tensesIndex === 0) return quiz;
+    return {
+      ...quiz, tensesIndex: quiz.tensesIndex - 1,
+      form: { ...quiz.form, checked: { ...quiz.form.checked, usageInSentence: null } },
+    };
+  });
 
-eff.sample({
-  clock: $currentWordCorrectness,
-  source: [$currentWordCorrectness, $quiz] as const,
-  filter: ([currentWordCorrectness, quiz]) => {
-    const correct = (
-      currentWordCorrectness.simplePast
-      && currentWordCorrectness.translate
-      && currentWordCorrectness.usageInSentence
-    );
-    return correct
-      && quiz.tensesIndex + 1 == quiz.tensesList.length
-      && quiz.verbIndex + 1 < VERBS_SHUFFLED.length
-  },
-  fn: ([currentWordCorrectness, quiz]): Quiz => ({
-    ...quiz,
-    verbIndex: quiz.verbIndex + 1,
-  }),
-  target: [$quiz, eventResetTenses],
-});
+type FieldAnswer = { field: Field; answer: string; expected: string[] };
+type Check = { quiz: Quiz; verb: string; wrong: Field[]; creditCompletion: boolean };
 
-eff.sample({
-  clock: $currentWordCorrectness,
-  source: [$currentWordCorrectness, $quiz] as const,
-  filter: ([currentWordCorrectness, quiz]) => {
-    const correct = (
-      currentWordCorrectness.simplePast
-      && currentWordCorrectness.translate
-      && currentWordCorrectness.usageInSentence
-    );
-    console.log('>>>', quiz.tensesIndex, quiz.tensesList.length);
-    return correct
-      && quiz.verbIndex + 1 == VERBS_SHUFFLED.length
-      && quiz.tensesIndex + 1 == quiz.tensesList.length
-  },
-  fn: () => true,
-  target: $done,
-});
+function grade(quiz: Quiz, answers: FieldAnswer[], cell?: Cell): Check {
+  const item = quiz.plan[quiz.verbIndex];
+  const verb = item.verb.en;
+  const checked = { ...quiz.form.checked };
+  let mistakes = quiz.mistakes;
+  const stats = { ...quiz.stats, errors: { ...quiz.stats.errors } };
+  const wrong: Field[] = [];
+  for (const { field, answer, expected } of answers) {
+    const normalized = answer.trim().toLowerCase();
+    checked[field] = expected.some(option => option.trim().toLowerCase() === normalized);
+    if (!checked[field]) {
+      if (mistakes === quiz.mistakes) mistakes = new Map(quiz.mistakes);
+      const key = taskKey(verb, field, cell);
+      const count = (mistakes.get(key)?.count ?? 0) + 1;
+      mistakes.set(key, { verb, field, ...cell, answer, expected, count });
+      stats.errors[field]++;
+      wrong.push(field);
+    }
+  }
 
-export {
-  $quiz,
-  $currentWordCorrectness,
-  $done,
+  const next = { ...quiz, stats, mistakes, form: { ...quiz.form, checked } };
+  const result = { quiz: next, verb, wrong, creditCompletion: false };
+  if (wrong.length) return result;
+
+  if (cell) {
+    if (quiz.tensesIndex === quiz.form.solvedCount) {
+      next.form.solvedCount++;
+      stats.completedSentences++;
+      if (!mistakes.has(taskKey(verb, 'usageInSentence', cell))) stats.firstTrySentences++;
+    }
+    if (quiz.tensesIndex + 1 < item.cells.length) {
+      next.tensesIndex++;
+      next.form.checked.usageInSentence = null;
+      return result;
+    }
+  } else if (item.cells.length) {
+    return result;
+  }
+
+  stats.completedVerbs++;
+  if (quiz.verbIndex + 1 === quiz.plan.length) {
+    next.phase = 'results';
+  } else {
+    next.verbIndex++;
+    next.tensesIndex = 0;
+    next.form = newForm();
+  }
+  result.creditCompletion = quiz.mode === 'practice';
+  return result;
 }
-export type {
-  Quiz
-}
+
+const wordChecked = sample({
+  clock: eventSubmittedFirstStep,
+  source: $quiz,
+  filter: quiz => quiz.phase === 'active' && quiz.plan[quiz.verbIndex].fields.length > 0,
+  fn: quiz => {
+    const { verb, fields } = quiz.plan[quiz.verbIndex];
+    const expected = {
+      translate: [verb.ru, ...(verb.otherTranslations ?? [])],
+      simplePast: [verb.simplePast, ...(verb.otherPastForms ?? [])],
+    };
+    return grade(quiz, fields.map(field => ({ field, answer: quiz.form[field], expected: expected[field] })));
+  },
+});
+
+const sentenceChecked = sample({
+  clock: eventSubmittedSecondStep,
+  source: $quiz,
+  filter: quiz => wordConfirmed(quiz) && quiz.plan[quiz.verbIndex].cells.length > 0,
+  fn: quiz => {
+    const { verb, cells } = quiz.plan[quiz.verbIndex];
+    const cell = cells[quiz.tensesIndex];
+    const expected = quizMapNumberToFuncTenseValidation[cell.tenseIndex](verb, cell.pronoun);
+    return grade(quiz, [{
+      field: 'usageInSentence', answer: quiz.form.sentences[quiz.tensesIndex] ?? '', expected,
+    }], cell);
+  },
+});
+
+const answerChecked = merge([wordChecked, sentenceChecked]);
+$quiz.on(answerChecked, (_, result) => result.quiz);
+sample({ clock: answerChecked, filter: result => result.creditCompletion, fn: result => result.verb, target: verbCompleted });
+sample({
+  clock: answerChecked, filter: result => result.wrong.length > 0,
+  fn: result => ({ verb: result.verb, fields: result.wrong }), target: verbMistakesRecorded,
+});
+
+export const $values = $quiz.map(({ form, tensesIndex }): Fields => ({
+  translate: form.translate, simplePast: form.simplePast, usageInSentence: form.sentences[tensesIndex] ?? '',
+}));
+export const $isFirstStepDone = $quiz.map(wordConfirmed);
+export const $isSubmittedFirstStep = $quiz.map(({ form }) => form.checked.translate !== null || form.checked.simplePast !== null);
+export const $isSubmittedSecondStep = $quiz.map(({ form }) => form.checked.usageInSentence !== null);
+export const $currentWordCorrectness = $quiz.map(({ form }) => ({
+  translate: form.checked.translate === true,
+  simplePast: form.checked.simplePast === true,
+  usageInSentence: form.checked.usageInSentence === true,
+}));
+export const $stats = $quiz.map(quiz => quiz.stats);
+export const $mistakes = $quiz.map(quiz => quiz.mistakes).map(mistakes => Array.from(mistakes.values()));
