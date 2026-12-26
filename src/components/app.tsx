@@ -5,6 +5,7 @@ import { useUnit } from 'effector-react';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import packageInfo from '../../package.json';
+import { formatHotkey } from '../hotkeys';
 import {
   $currentWordCorrectness,
   $isFirstStepDone,
@@ -30,6 +31,7 @@ import { QuizResults } from './quiz-results';
 import { QuizSetup } from './quiz-setup';
 import { SoundSettings } from './sound-settings';
 import { TensesMatrix } from './tenses-matrix';
+import { type Modal, useQuizHotkeys } from './use-quiz-hotkeys';
 import { VerbDetails } from './verb-details';
 import { VerbHistoryModal } from './verb-history-modal';
 
@@ -175,7 +177,8 @@ const wordInputs = {
 };
 
 export function App() {
-  const [modal, setModal] = useState<'verb' | 'matrix' | 'history' | 'sound' | 'hotkeys' | null>(null);
+  const [modal, setModal] = useState<Modal>(null);
+  const firstWordInput = useRef<InputRef>(null);
   const sentenceInput = useRef<InputRef>(null);
   const focusAfterWordCheck = useRef(false);
   const {
@@ -199,32 +202,20 @@ export function App() {
     submitSecond: eventSubmittedSecondStep,
   });
 
+  const task = quiz.phase === 'active' ? quiz.plan[quiz.verbIndex] : undefined;
+  const cell = task?.cells[quiz.tensesIndex];
+  const { keys, setKeys } = useQuizHotkeys(Boolean(task), modal, setModal);
+
+  useLayoutEffect(() => {
+    if (!task) return;
+    const input = task.fields.length ? firstWordInput : sentenceInput;
+    input.current?.focus();
+  }, [task]);
+
   useLayoutEffect(() => {
     if (focusAfterWordCheck.current && firstDone) sentenceInput.current?.focus();
     focusAfterWordCheck.current = false;
   }, [quiz, firstDone]);
-
-  useEffect(() => {
-    if (modal !== null) return;
-
-    function handleSpace(event: KeyboardEvent) {
-      if (event.key !== ' ' && event.code !== 'Space') return;
-      if (event.defaultPrevented || event.isComposing || event.repeat) return;
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-
-      const { target } = event;
-      if (target instanceof HTMLElement && target.isContentEditable) return;
-      if (target instanceof Element && target.closest(
-        'input, textarea, select, button, a[href], summary, dialog, [role="button"], [role="textbox"], [role="slider"]',
-      )) return;
-
-      event.preventDefault();
-      setModal('matrix');
-    }
-
-    window.addEventListener('keydown', handleSpace);
-    return () => { window.removeEventListener('keydown', handleSpace); };
-  }, [modal]);
 
   useEffect(() => {
     if (quiz.phase !== 'results') return;
@@ -243,8 +234,6 @@ export function App() {
     fire(0.1, { spread: 120, startVelocity: 45 });
   }, [quiz.phase]);
 
-  const task = quiz.phase === 'active' ? quiz.plan[quiz.verbIndex] : undefined;
-  const cell = task?.cells[quiz.tensesIndex];
   function closeModal() {
     setModal(null);
   }
@@ -259,8 +248,8 @@ export function App() {
           type="primary"
           shape="round"
           aria-haspopup="dialog"
-          aria-keyshortcuts="Space"
-          title="Открыть таблицу времён (Пробел)"
+          aria-keyshortcuts={keys.matrix}
+          title={`Открыть таблицу времён (${formatHotkey(keys.matrix)})`}
           onClick={() => { setModal('matrix'); }}
         >
           ? Tenses Matrix
@@ -305,6 +294,7 @@ export function App() {
           </p>
           <Divider />
           <Row
+            data-answer="word"
             onSubmit={event => {
               event.preventDefault();
               if (!task.fields.length) return;
@@ -326,14 +316,18 @@ export function App() {
                 shape="circle"
                 icon={<InfoCircleOutlined />}
                 aria-label={`Справка о глаголе ${task.verb.en}`}
+                aria-haspopup="dialog"
+                aria-keyshortcuts={keys.verb}
+                title={`Справка о глаголе (${formatHotkey(keys.verb)})`}
                 onClick={() => { setModal('verb'); }}
               />
             </Badge>
             {task.fields.length > 0 && (
               <Space.Compact>
-                {task.fields.map(field => (
+                {task.fields.map((field, index) => (
                   <Input
                     key={field}
+                    ref={index === 0 ? firstWordInput : undefined}
                     name={field}
                     aria-label={wordInputs[field].label}
                     placeholder={wordInputs[field].placeholder}
@@ -349,6 +343,7 @@ export function App() {
                 <Button
                   type="primary"
                   htmlType="submit"
+                  aria-keyshortcuts={keys.check}
                   size="large"
                   lang="en"
                 >
@@ -361,6 +356,7 @@ export function App() {
             <>
               <Divider />
               <Row
+                data-answer="sentence"
                 aria-disabled={!firstDone}
                 onSubmit={event => {
                   event.preventDefault();
@@ -393,6 +389,7 @@ export function App() {
                   <Button
                     type="primary"
                     htmlType="submit"
+                    aria-keyshortcuts={keys.check}
                     size="large"
                     disabled={!firstDone}
                     lang="en"
@@ -455,9 +452,12 @@ export function App() {
         title="Hotkeys"
         open={modal === 'hotkeys'}
         onClose={closeModal}
-        width={440}
+        width={520}
       >
-        <Hotkeys />
+        <Hotkeys
+          keys={keys}
+          onChange={setKeys}
+        />
       </Dialog>
       <Dialog
         title="Настройки звука"
