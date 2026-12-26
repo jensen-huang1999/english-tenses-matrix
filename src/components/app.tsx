@@ -4,6 +4,7 @@ import confetti, { type Options } from 'canvas-confetti';
 import { useUnit } from 'effector-react';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
+import packageInfo from '../../package.json';
 import imageTensesMatrix from '../images/tenses-matrix.png';
 import {
   $currentWordCorrectness,
@@ -48,14 +49,23 @@ const PageContent = styled.div`
 const Toolbar = styled.header<{ $overlay: boolean }>`
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
   gap: 8px;
   padding: max(8px, 1vw) 2vw;
+
+  small {
+    margin-inline-end: auto;
+    color: #686868;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
 
   @media (min-width: 42rem) and (min-height: 26rem) {
     position: ${({ $overlay }) => $overlay ? 'absolute' : 'static'};
     top: 0;
     right: 0;
+    left: 0;
     z-index: 1;
   }
 `;
@@ -221,6 +231,7 @@ export function App() {
       <Toolbar
         $overlay={Boolean(task)}
       >
+        <small>v{packageInfo.version}</small>
         <Button
           type="primary"
           shape="round"

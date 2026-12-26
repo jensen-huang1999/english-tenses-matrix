@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+
+const { execFileSync } = require('node:child_process');
+const { readFileSync, renameSync, rmSync, writeFileSync } = require('node:fs');
+
+function gitVersion(ref) {
+  const source = execFileSync('git', ['show', ref], { encoding: 'utf8' });
+  return JSON.parse(source).version;
+}
+
+function bumpVersion() {
+  if (gitVersion('HEAD:package.json') !== gitVersion(':package.json')) return;
+
+  const file = 'package.json';
+  const source = readFileSync(file, 'utf8');
+  const { version } = JSON.parse(source);
+  const match = /^(\d+\.\d+\.)(\d+)$/.exec(version);
+  if (!match) return;
+
+  const next = `${match[1]}${Number(match[2]) + 1}`;
+  const updated = source.replace(/("version"\s*:\s*)"[^"]+"/, `$1"${next}"`);
+  if (JSON.parse(updated).version !== next) return;
+
+  const temporary = `.package-${process.pid}.tmp`;
+  writeFileSync(temporary, updated, { flag: 'wx' });
+  try {
+    if (readFileSync(file, 'utf8') === source) renameSync(temporary, file);
+  } finally {
+    rmSync(temporary, { force: true });
+  }
+}
+
+bumpVersion();
