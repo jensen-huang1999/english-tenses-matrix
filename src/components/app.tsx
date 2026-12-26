@@ -1,8 +1,8 @@
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Divider, Input, Layout, Space } from 'antd';
+import { Button, Divider, Input, type InputRef, Layout, Space } from 'antd';
 import confetti, { type Options } from 'canvas-confetti';
 import { useUnit } from 'effector-react';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import imageTensesMatrix from '../images/tenses-matrix.png';
 import {
@@ -165,6 +165,8 @@ const wordInputs = {
 
 export function App() {
   const [modal, setModal] = useState<'verb' | 'matrix' | 'history' | 'sound' | null>(null);
+  const sentenceInput = useRef<InputRef>(null);
+  const focusAfterWordCheck = useRef(false);
   const {
     quiz, stats, mistakes, values, correctness, firstSubmitted, firstDone, secondSubmitted,
     start, retry, showSetup, back, changeField, submitFirst, submitSecond,
@@ -185,6 +187,11 @@ export function App() {
     submitFirst: eventSubmittedFirstStep,
     submitSecond: eventSubmittedSecondStep,
   });
+
+  useLayoutEffect(() => {
+    if (focusAfterWordCheck.current && firstDone) sentenceInput.current?.focus();
+    focusAfterWordCheck.current = false;
+  }, [quiz, firstDone]);
 
   useEffect(() => {
     if (quiz.phase !== 'results') return;
@@ -255,7 +262,9 @@ export function App() {
           <Row
             onSubmit={event => {
               event.preventDefault();
-              if (task.fields.length) submitFirst();
+              if (!task.fields.length) return;
+              focusAfterWordCheck.current = Boolean(cell);
+              submitFirst();
             }}
           >
             <Badge
@@ -323,6 +332,7 @@ export function App() {
                 </Prompt>
                 <Space.Compact>
                   <Input
+                    ref={sentenceInput}
                     name="usageInSentence"
                     aria-label="Предложение на английском"
                     placeholder="usage in sentence"
