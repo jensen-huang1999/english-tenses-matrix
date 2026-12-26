@@ -5,7 +5,6 @@ import { useUnit } from 'effector-react';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import packageInfo from '../../package.json';
-import imageTensesMatrix from '../images/tenses-matrix.png';
 import {
   $currentWordCorrectness,
   $isFirstStepDone,
@@ -30,6 +29,7 @@ import { Hotkeys } from './hotkeys';
 import { QuizResults } from './quiz-results';
 import { QuizSetup } from './quiz-setup';
 import { SoundSettings } from './sound-settings';
+import { TensesMatrix } from './tenses-matrix';
 import { VerbDetails } from './verb-details';
 import { VerbHistoryModal } from './verb-history-modal';
 
@@ -445,11 +445,7 @@ export function App() {
         width="fit-content"
         style={{ maxWidth: '70vw' }}
       >
-        <img
-          src={imageTensesMatrix}
-          alt="Образование вопросов, утверждений и отрицаний в Future Simple, Present Simple и Past Simple"
-          style={{ display: 'block', maxWidth: '100%', maxHeight: '70vh', maxBlockSize: '70dvh', margin: '0 auto' }}
-        />
+        <TensesMatrix />
       </Dialog>
       <VerbHistoryModal
         open={modal === 'history'}
