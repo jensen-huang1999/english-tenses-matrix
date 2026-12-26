@@ -26,6 +26,7 @@ import {
 } from '../quiz';
 import { QuizMapTableCellNumberToTensesNaming } from '../quiz-map-table-cell-number-to-tenses-naming';
 import { Dialog } from './dialog';
+import { Hotkeys } from './hotkeys';
 import { QuizResults } from './quiz-results';
 import { QuizSetup } from './quiz-setup';
 import { SoundSettings } from './sound-settings';
@@ -174,7 +175,7 @@ const wordInputs = {
 };
 
 export function App() {
-  const [modal, setModal] = useState<'verb' | 'matrix' | 'history' | 'sound' | null>(null);
+  const [modal, setModal] = useState<'verb' | 'matrix' | 'history' | 'sound' | 'hotkeys' | null>(null);
   const sentenceInput = useRef<InputRef>(null);
   const focusAfterWordCheck = useRef(false);
   const {
@@ -202,6 +203,28 @@ export function App() {
     if (focusAfterWordCheck.current && firstDone) sentenceInput.current?.focus();
     focusAfterWordCheck.current = false;
   }, [quiz, firstDone]);
+
+  useEffect(() => {
+    if (modal !== null) return;
+
+    function handleSpace(event: KeyboardEvent) {
+      if (event.key !== ' ' && event.code !== 'Space') return;
+      if (event.defaultPrevented || event.isComposing || event.repeat) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+      const { target } = event;
+      if (target instanceof HTMLElement && target.isContentEditable) return;
+      if (target instanceof Element && target.closest(
+        'input, textarea, select, button, a[href], summary, dialog, [role="button"], [role="textbox"], [role="slider"]',
+      )) return;
+
+      event.preventDefault();
+      setModal('matrix');
+    }
+
+    window.addEventListener('keydown', handleSpace);
+    return () => { window.removeEventListener('keydown', handleSpace); };
+  }, [modal]);
 
   useEffect(() => {
     if (quiz.phase !== 'results') return;
@@ -235,6 +258,9 @@ export function App() {
         <Button
           type="primary"
           shape="round"
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Space"
+          title="Открыть таблицу времён (Пробел)"
           onClick={() => { setModal('matrix'); }}
         >
           ? Tenses Matrix
@@ -244,6 +270,14 @@ export function App() {
           onClick={() => { setModal('history'); }}
         >
           Статистика глаголов
+        </Button>
+        <Button
+          shape="round"
+          lang="en"
+          aria-haspopup="dialog"
+          onClick={() => { setModal('hotkeys'); }}
+        >
+          Hotkeys
         </Button>
       </Toolbar>
       {quiz.phase === 'setup' && (
@@ -421,6 +455,14 @@ export function App() {
         open={modal === 'history'}
         onClose={closeModal}
       />
+      <Dialog
+        title="Hotkeys"
+        open={modal === 'hotkeys'}
+        onClose={closeModal}
+        width={440}
+      >
+        <Hotkeys />
+      </Dialog>
       <Dialog
         title="Настройки звука"
         open={modal === 'sound'}
