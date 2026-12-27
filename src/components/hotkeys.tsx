@@ -7,10 +7,12 @@ import {
   defaultHotkeys,
   descriptions,
   formatHotkey,
+  hotkeyTitle,
   type HotkeyAction,
   type HotkeysMap,
   isTypingShortcut,
   listenForHotkeys,
+  modifiers,
   saveHotkeys,
 } from '../hotkeys';
 
@@ -91,13 +93,17 @@ export function Hotkeys({ keys, onChange }: HotkeysProps) {
         setError('');
         return;
       }
+      if (key === 'Backspace' && !defaultHotkeys[editing]) {
+        save({ ...keys, [editing]: '' });
+        return;
+      }
       const issue = bindingError(editing, key, keys);
       if (issue) {
         setError(issue);
         return;
       }
       save({ ...keys, [editing]: key });
-    }, true);
+    }, { recording: true });
   }, [editing, keys, save]);
 
   return (
@@ -110,6 +116,7 @@ export function Hotkeys({ keys, onChange }: HotkeysProps) {
         {editing
           ? 'Нажмите новую клавишу или сочетание. Для отмены нажмите Esc.'
           : 'Выберите клавишу, чтобы изменить её. Настройки сохраняются в этом браузере.'}
+        {editing && !defaultHotkeys[editing] && keys[editing] && ' Чтобы убрать назначение, нажмите Backspace.'}
       </p>
       <dl>
         {actions.map(action => (
@@ -121,19 +128,21 @@ export function Hotkeys({ keys, onChange }: HotkeysProps) {
               {isTypingShortcut(keys[action]) && (
                 <small>{keys[action] === 'Space' ? 'Вне полей ввода и кнопок' : 'Вне полей ввода'}</small>
               )}
-              {keys[action] === 'Control' && <small>Нажмите и отпустите Ctrl отдельно</small>}
+              {modifiers.includes(keys[action]) && (
+                <small>Нажмите и отпустите {formatHotkey(keys[action])} отдельно</small>
+              )}
             </dt>
             <dd>
               <Button
                 type={editing === action ? 'primary' : 'default'}
                 aria-pressed={editing === action}
-                aria-label={`${descriptions[action]} — ${formatHotkey(keys[action])}. ${editing === action ? 'Отменить' : 'Изменить'}`}
+                aria-label={`${hotkeyTitle(action, keys[action])}. ${editing === action ? 'Отменить запись' : 'Назначить клавишу'}`}
                 onClick={() => {
                   setError('');
                   setEditing(editing === action ? null : action);
                 }}
               >
-                {editing === action ? 'Отмена' : formatHotkey(keys[action])}
+                {editing === action ? 'Отмена' : formatHotkey(keys[action]) || 'Назначить'}
               </Button>
             </dd>
           </div>

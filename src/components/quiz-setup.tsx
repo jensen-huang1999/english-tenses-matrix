@@ -1,12 +1,14 @@
 import { Button, Card, Input, Radio } from 'antd';
 import React, { useState } from 'react';
 import styled from 'styled-components';
+import { hotkeyTitle } from '../hotkeys';
 import type { QuizSettings } from '../quiz';
 import { verbsByType, type VerbFilter } from '../verbs_shuffled';
 
 type QuizSetupProps = {
   maxSentences: number;
   onStart: (settings: QuizSettings) => void;
+  soundHotkey: string;
   onOpenSoundSettings: () => void;
 };
 
@@ -72,7 +74,7 @@ const Setup = styled.main`
   }
 `;
 
-export function QuizSetup({ maxSentences, onStart, onOpenSoundSettings }: QuizSetupProps) {
+export function QuizSetup({ maxSentences, onStart, soundHotkey, onOpenSoundSettings }: QuizSetupProps) {
   const [verbType, setVerbType] = useState<VerbFilter>('all');
   const [verbCount, setVerbCount] = useState(String(Math.min(10, verbsByType.all.length)));
   const [sentencesPerVerb, setSentencesPerVerb] = useState(String(Math.min(3, maxSentences)));
@@ -185,6 +187,8 @@ export function QuizSetup({ maxSentences, onStart, onOpenSoundSettings }: QuizSe
           <Button
             htmlType="button"
             aria-haspopup="dialog"
+            aria-keyshortcuts={soundHotkey || undefined}
+            title={hotkeyTitle('sound', soundHotkey)}
             onClick={onOpenSoundSettings}
           >
             Настройки звука

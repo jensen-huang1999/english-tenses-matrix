@@ -30,26 +30,28 @@ export function useQuizHotkeys(active: boolean, modal: Modal, setModal: (next: M
     const form = target instanceof HTMLInputElement && target.form?.hasAttribute('data-answer') ? target.form : null;
     if (form && event.key === 'Enter') event.preventDefault();
 
+    if (!key) return;
     const action = actions.find(name => keys[name] === key);
     if (!action || usesNativeKey(target, key)) return;
     if (action === 'next' || action === 'previous') {
       if (key === defaultHotkeys[action]) return;
       event.preventDefault();
       moveFocus(action === 'next' ? 1 : -1);
-    } else if (action === 'close' && modal && key !== defaultHotkeys.close) {
+    } else if (action === 'close') {
+      if (!modal || key === defaultHotkeys.close) return;
       event.preventDefault();
       setModal(null);
-    } else if (action === 'verb' && active && (!modal || modal === 'verb')) {
-      event.preventDefault();
-      setModal(modal === 'verb' ? null : 'verb');
-    } else if (action === 'matrix' && !modal) {
-      event.preventDefault();
-      setModal('matrix');
-    } else if (action === 'check' && !modal && form) {
+    } else if (action === 'check') {
+      if (modal || !form) return;
       event.preventDefault();
       form.requestSubmit();
+    } else {
+      if (action === 'verb' && !active) return;
+      if (modal && modal !== action) return;
+      event.preventDefault();
+      setModal(modal === action ? null : action);
     }
-  }), [active, keys, modal, setModal]);
+  }, { captureAlt: actions.some(action => keys[action] === 'Alt') }), [active, keys, modal, setModal]);
 
   return { keys, setKeys };
 }

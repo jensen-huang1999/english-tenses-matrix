@@ -5,7 +5,7 @@ import { useUnit } from 'effector-react';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import packageInfo from '../../package.json';
-import { formatHotkey } from '../hotkeys';
+import { hotkeyTitle } from '../hotkeys';
 import {
   $currentWordCorrectness,
   $isFirstStepDone,
@@ -249,13 +249,16 @@ export function App() {
           shape="round"
           aria-haspopup="dialog"
           aria-keyshortcuts={keys.matrix}
-          title={`Открыть таблицу времён (${formatHotkey(keys.matrix)})`}
+          title={hotkeyTitle('matrix', keys.matrix)}
           onClick={() => { setModal('matrix'); }}
         >
           ? Tenses Matrix
         </Button>
         <Button
           shape="round"
+          aria-haspopup="dialog"
+          aria-keyshortcuts={keys.history || undefined}
+          title={hotkeyTitle('history', keys.history)}
           onClick={() => { setModal('history'); }}
         >
           Статистика глаголов
@@ -264,6 +267,8 @@ export function App() {
           shape="round"
           lang="en"
           aria-haspopup="dialog"
+          aria-keyshortcuts={keys.hotkeys || undefined}
+          title={hotkeyTitle('hotkeys', keys.hotkeys)}
           onClick={() => { setModal('hotkeys'); }}
         >
           Hotkeys
@@ -273,6 +278,7 @@ export function App() {
         <QuizSetup
           maxSentences={maxSentencesPerVerb}
           onStart={start}
+          soundHotkey={keys.sound}
           onOpenSoundSettings={() => { setModal('sound'); }}
         />
       )}
@@ -318,7 +324,7 @@ export function App() {
                 aria-label={`Справка о глаголе ${task.verb.en}`}
                 aria-haspopup="dialog"
                 aria-keyshortcuts={keys.verb}
-                title={`Справка о глаголе (${formatHotkey(keys.verb)})`}
+                title={hotkeyTitle('verb', keys.verb)}
                 onClick={() => { setModal('verb'); }}
               />
             </Badge>

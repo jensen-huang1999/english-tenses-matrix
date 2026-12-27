@@ -1,6 +1,9 @@
 export const defaultHotkeys = {
-  matrix: 'Space',
+  matrix: 'Alt',
   verb: 'Control',
+  history: '',
+  sound: '',
+  hotkeys: '',
   check: 'Enter',
   next: 'Tab',
   previous: 'Shift+Tab',
@@ -11,8 +14,11 @@ export type HotkeysMap = typeof defaultHotkeys;
 export type HotkeyAction = keyof HotkeysMap;
 export const actions = Object.keys(defaultHotkeys) as HotkeyAction[];
 export const descriptions: Record<HotkeyAction, string> = {
-  matrix: 'Открыть Tenses Matrix',
+  matrix: 'Показать или скрыть Tenses Matrix',
   verb: 'Показать или скрыть справку о глаголе',
+  history: 'Показать или скрыть статистику',
+  sound: 'Показать или скрыть настройки звука',
+  hotkeys: 'Показать или скрыть Hotkeys',
   check: 'Проверить ответ в текущей строке',
   next: 'Перейти к следующему элементу',
   previous: 'Вернуться к предыдущему элементу',
@@ -21,7 +27,7 @@ export const descriptions: Record<HotkeyAction, string> = {
 
 const storageKey = 'tenses-quiz.hotkeys';
 const keyLabels: Record<string, string> = { Space: 'Пробел', Control: 'Ctrl', Escape: 'Esc', Meta: 'Cmd' };
-const modifiers = ['Control', 'Alt', 'Shift', 'Meta'];
+export const modifiers = ['Control', 'Alt', 'Shift', 'Meta'];
 const editKeys = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft', 'Home', 'End', 'Backspace', 'Delete'];
 const otherKeys = ['Enter', 'PageUp', 'PageDown', 'Insert'];
 const punctuation: Record<string, string> = {
@@ -31,6 +37,10 @@ const punctuation: Record<string, string> = {
 
 export function formatHotkey(key: string) {
   return key.split('+').map(part => keyLabels[part] ?? part).join(' + ');
+}
+
+export function hotkeyTitle(action: HotkeyAction, key: string) {
+  return key ? `${descriptions[action]} (${formatHotkey(key)})` : descriptions[action];
 }
 
 function isEditKey(key: string) {
@@ -48,6 +58,7 @@ function isSupported(key: string) {
 }
 
 export function bindingError(action: HotkeyAction, key: string, keys: HotkeysMap) {
+  if (!key && !defaultHotkeys[action]) return;
   const duplicate = actions.find(other => other !== action && keys[other] === key);
   if (duplicate) return 'Эта клавиша уже назначена для действия «' + descriptions[duplicate] + '».';
   if (key === defaultHotkeys[action]) return;
@@ -61,7 +72,10 @@ export function readHotkeys(): HotkeysMap {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
     if (!saved || typeof saved !== 'object') return defaultHotkeys;
-    const keys = saved as HotkeysMap;
+    const keys = { ...defaultHotkeys, ...saved };
+    if (!('version' in saved) && keys.matrix === 'Space' && !actions.some(action => keys[action] === 'Alt')) {
+      keys.matrix = defaultHotkeys.matrix;
+    }
     if (actions.every(action => typeof keys[action] === 'string' && !bindingError(action, keys[action], keys))) {
       return keys;
     }
@@ -73,7 +87,7 @@ export function readHotkeys(): HotkeysMap {
 
 export function saveHotkeys(keys: HotkeysMap) {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(keys));
+    localStorage.setItem(storageKey, JSON.stringify({ ...keys, version: 2 }));
     return true;
   } catch {
     return false;
@@ -88,7 +102,10 @@ function eventKey(event: KeyboardEvent) {
   return event.key.length === 1 ? event.key.toUpperCase() : event.key;
 }
 
-export function listenForHotkeys(handle: (key: string, event: KeyboardEvent) => void, recording = false) {
+export function listenForHotkeys(
+  handle: (key: string, event: KeyboardEvent) => void,
+  { recording = false, captureAlt = false } = {},
+) {
   let pendingModifier = '';
 
   function cancelModifier() {
@@ -97,14 +114,17 @@ export function listenForHotkeys(handle: (key: string, event: KeyboardEvent) => 
 
   function keyDown(event: KeyboardEvent) {
     if (!event.repeat) cancelModifier();
-    if (event.defaultPrevented || event.isComposing || event.key === 'Process' || event.key === 'Dead') return;
+    if (event.defaultPrevented || event.isComposing || ['Process', 'Dead', 'AltGraph'].includes(event.key)) return;
     if (recording || (event.repeat && event.key === 'Enter')) event.preventDefault();
     if (event.repeat) return;
 
     const key = eventKey(event);
     const held = modifiers.filter(modifier => event.getModifierState(modifier) && modifier !== key);
     if (modifiers.includes(key)) {
-      if (!held.length) pendingModifier = key;
+      if (!held.length) {
+        pendingModifier = key;
+        if (key === 'Alt' && captureAlt) event.preventDefault();
+      }
       return;
     }
     if (event.getModifierState('AltGraph')) return;
